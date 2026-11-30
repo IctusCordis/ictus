@@ -3589,7 +3589,8 @@ async function bioAuth2(){
   try{if(!id){const c=await navigator.credentials.create({publicKey:{challenge:ch,rp:{name:"ICTUS CORDIS"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"luka",displayName:"Luka"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000}});lsSet("td_bio",b64u(c.rawId));return "ok"}
     await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:"public-key",id:unb64u(id),transports:["internal"]}],userVerification:"required",timeout:60000}});return "ok"}
   catch(e){const m=String(e&&e.message||"");if(/feature|not enabled|permissions? policy|not allowed in this context|cross-origin|SecurityError/i.test(m)||e.name==="SecurityError"||e.name==="NotSupportedError")return "blocked";
-    if(e.name==="InvalidStateError"){lsSet("td_bio",null);return "retry"}return "cancel"}}
+    BIO_ERR=(e&&e.name||"greška")+(m?": "+m.slice(0,80):"");if(e.name==="InvalidStateError"){lsSet("td_bio",null);return "retry"}return "cancel"}}
+let BIO_ERR="";
 let SETS={};let SETS_OK=false;
 async function loadSets(fresh){const pv=await get("POSTAVKE!A1:B20",fresh);for(const r of pv||[])if(r&&r[0])SETS[String(r[0]).trim()]=String(r[1]||"").trim();SETS_OK=true}
 function pinGet(){return SETS.pin_hash||lsGet("td_pin")||""}
@@ -3660,7 +3661,7 @@ async function moneyToggle(){if(MONEY_ON){MONEY_ON=false;clearTimeout(MONEY_T);r
   let r=bioState()==="blocked"?"blocked":await bioAuth();if(r==="retry")r=await bioAuth();
   if(r==="cancel"){ /* Face ID nije prošao ili je prozor zatvoren → ponudi PIN */
     if(!SETS_OK){try{await loadSets(true)}catch(e){}}
-    if(!pinGet()){toast("Iznosi ostaju skriveni.");return}
+    toast("Face ID nije prošao"+(BIO_ERR?" ("+BIO_ERR+")":"")+" – upiši PIN.");
     if(!await pinSheet())return;r="ok"}
   if(r==="blocked"){if(!lsGet("td_bio_blocked"))lsSet("td_bio_blocked","1");
     if(!SETS_OK){try{await loadSets(true)}catch(e){toast("Ne mogu provjeriti PIN – pokušaj za koju sekundu.");return}}
