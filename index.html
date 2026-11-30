@@ -3666,11 +3666,14 @@ async function moneyToggle(){if(MONEY_ON){MONEY_ON=false;clearTimeout(MONEY_T);r
   let r=bioState()==="blocked"?"blocked":await bioAuth();if(r==="retry")r=await bioAuth();
   if(r==="cancel"){ /* Face ID nije prošao ili je prozor zatvoren → ponudi PIN */
     if(!SETS_OK){try{await loadSets(true)}catch(e){}}
-    toast("Face ID nije prošao"+(BIO_ERR?" ("+BIO_ERR+")":"")+" – upiši PIN.");
+    {const n=(+lsGet("td_bio_fail")||0)+1;lsSet("td_bio_fail",String(n));
+     if(n>=2&&lsGet("td_bio")){lsSet("td_bio",null);lsSet("td_bio_fail","0");toast("Face ID ne radi – sljedeći put ga postavljamo ispočetka. Sad upiši PIN.")}
+     else toast("Face ID nije prošao"+(BIO_ERR?" ("+BIO_ERR+")":"")+" – upiši PIN.")}
     if(!await pinSheet())return;r="ok"}
   if(r==="blocked"){if(!lsGet("td_bio_blocked"))lsSet("td_bio_blocked","1");
     if(!SETS_OK){try{await loadSets(true)}catch(e){toast("Ne mogu provjeriti PIN – pokušaj za koju sekundu.");return}}
     if(!await pinSheet())return}
+  if(r==="ok")lsSet("td_bio_fail","0");
   MONEY_ON=true;MONEY_UNTIL=Date.now()+15*60*1000;haptic();clearTimeout(MONEY_T);MONEY_T=setTimeout(()=>{MONEY_ON=false;render()},15*60*1000);render()}
 let MONEY_UNTIL=0;
 /* iznosi se skrivaju kad aplikacija ode u pozadinu, osim dok traje Face ID i 15 min nakon otključavanja */
