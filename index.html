@@ -3583,11 +3583,16 @@ let BIO_BUSY=false;
 async function bioAuth(){
   if(BIO_AV===false||!window.PublicKeyCredential)return "blocked";
   if(BIO_AV===null){try{if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return "blocked"}catch(e){return "blocked"}}
-  BIO_BUSY=true;try{return await bioAuth2()}finally{setTimeout(()=>BIO_BUSY=false,1500)}}
-async function bioAuth2(){
+  /* zapeo prethodni zahtjev (npr. nakon „More Options”) → prekini ga; novi dodir tada odmah nudi PIN */
+  if(BIO_AC){try{BIO_AC.abort()}catch(e){}BIO_AC=null;BIO_ERR="prethodni Face ID je zapeo";return "cancel"}
+  BIO_BUSY=true;BIO_AC=new AbortController();const ac=BIO_AC;
+  const to=new Promise(r=>setTimeout(()=>{try{ac.abort()}catch(e){}BIO_ERR="isteklo vrijeme";r("cancel")},25000));
+  try{return await Promise.race([bioAuth2(ac.signal),to])}finally{if(BIO_AC===ac)BIO_AC=null;setTimeout(()=>BIO_BUSY=false,1500)}}
+let BIO_AC=null;
+async function bioAuth2(sig){
   const ch=crypto.getRandomValues(new Uint8Array(32));const id=lsGet("td_bio");
-  try{if(!id){const c=await navigator.credentials.create({publicKey:{challenge:ch,rp:{name:"ICTUS CORDIS"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"luka",displayName:"Luka"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000}});lsSet("td_bio",b64u(c.rawId));return "ok"}
-    await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:"public-key",id:unb64u(id),transports:["internal"]}],userVerification:"required",timeout:60000}});return "ok"}
+  try{if(!id){const c=await navigator.credentials.create({publicKey:{challenge:ch,rp:{name:"ICTUS CORDIS"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"luka",displayName:"Luka"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000},signal:sig});lsSet("td_bio",b64u(c.rawId));return "ok"}
+    await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:"public-key",id:unb64u(id),transports:["internal"]}],userVerification:"required",timeout:60000},signal:sig});return "ok"}
   catch(e){const m=String(e&&e.message||"");if(/feature|not enabled|permissions? policy|not allowed in this context|cross-origin|SecurityError/i.test(m)||e.name==="SecurityError"||e.name==="NotSupportedError")return "blocked";
     BIO_ERR=(e&&e.name||"greška")+(m?": "+m.slice(0,80):"");if(e.name==="InvalidStateError"){lsSet("td_bio",null);return "retry"}return "cancel"}}
 let BIO_ERR="";
