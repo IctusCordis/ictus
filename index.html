@@ -1797,15 +1797,16 @@ main.enter>*,main.enter .card,main.enter .li,main.enter .slot,#main.enter .card,
 .tline .card .cnh .cdots{margin-left:auto}
 .tline .slot.now .card .cnh .livebtn{background:var(--accent)!important;color:#fff!important}
 .tline .slot:not(.donesec)>.slh{margin-top:10px!important}
-.tline .slot:not(.donesec) .grid{grid-template-columns:minmax(0,1fr) auto!important;column-gap:10px!important}
-.tline .slot:not(.donesec) .grid>.card{grid-column:1}
-.tline .grid>.lvout{grid-column:2;align-self:start;margin-top:8px!important;width:40px;height:40px;min-height:40px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:1.1rem!important;border-radius:50%!important;background:var(--surface-2)!important;border:0!important;color:inherit!important}
+.tline .grid>.lvout{position:absolute;right:0;top:0;width:40px;height:40px;min-height:40px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:1.1rem!important;border-radius:50%!important;background:rgba(255,255,255,.08)!important;border:0!important;color:inherit!important;margin:0!important}
+.tline .slot:has(.lvout){padding-right:46px}
 .tline .slot.now .grid>.lvout{background:var(--accent)!important;color:#fff!important}
 .tline .card .cnh .cdots{margin-left:auto}
 .tline .card .cact{grid-template-columns:1fr 1fr!important;display:grid!important}
 .tline .card .cact .btn{min-width:0!important;overflow:hidden;padding:6px 10px!important;font-size:.82rem!important;justify-content:center}
 .tline .card .cact .btn>span,.tline .card .cact .btn{text-overflow:ellipsis}
 .tline .grid>.lvout{background:rgba(255,255,255,.08)!important}
+@media (max-width:700px){.tline .slot:not(.donesec) .grid{grid-template-columns:minmax(0,1fr)!important}}
+.tline .grid>.card{min-width:0}
 </style>
 
 <div class="wrap">
@@ -1879,7 +1880,13 @@ function errText(e){
   return "Nešto nije uspjelo ("+(c||"nepoznato")+"): "+(e&&e.message||"");
 }
 
-function liveIn(cs,btn){if(!cs.length)return cs;return cs.concat([btn.replace('class="btn ghost sm livebtn"','class="btn ghost sm livebtn lvout" style="grid-row:'+cs.length+'"')])}
+function liveIn(cs,btn){if(!cs.length)return cs;return cs.concat([btn.replace('class="btn ghost sm livebtn"','class="btn ghost sm livebtn lvout"')])}
+/* 🏋️ izvan kartice: desno, u visini imena zadnjeg klijenta u terminu */
+function placeLive(){document.querySelectorAll(".tline .slot").forEach(sl=>{const b=sl.querySelector(".lvout");if(!b)return;const cs=sl.querySelectorAll(".grid>.card");const c=cs[cs.length-1];if(!c)return;
+  if(sl.style.getPropertyValue("padding-right")!=="46px")sl.style.setProperty("padding-right","46px","important");const op=b.offsetParent||sl;const h=c.querySelector(".cnh")||c;const r=h.getBoundingClientRect(),o=op.getBoundingClientRect();
+  const cr=c.getBoundingClientRect();const t=Math.round(r.top-o.top+r.height/2-20),l=Math.round(cr.right-o.left+6);
+  if(b.style.top!==t+"px")b.style.top=t+"px";if(b.style.left!==l+"px"){b.style.left=l+"px";b.style.right="auto"}})}
+{let pq=0;const go=()=>{if(pq)return;pq=requestAnimationFrame(()=>{pq=0;try{placeLive()}catch(e){}})};new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});addEventListener("resize",go)}
 async function get(range,fresh){
   const r=await mcp.callTool(SRV,"get_values",{spreadsheetId:SID,range},{cache:fresh?{refresh:true,staleTime:0}:{staleTime:60000}});
   const p=r.payload||{}; return (p.values)||[];
