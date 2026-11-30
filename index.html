@@ -31,7 +31,7 @@ function keyScreen(msg){
   return p;
 }
 async function raw(body,key){
-  const r=await fetch(MOST,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},body,{key})),redirect:"follow"});
+  const ac=new AbortController();const to=setTimeout(()=>ac.abort(),30000);let r;try{r=await fetch(MOST,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},body,{key})),redirect:"follow",signal:ac.signal})}finally{clearTimeout(to)}
   const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error("most nije vratio podatke ("+r.status+")")}
 }
 async function call(body){
@@ -42,15 +42,19 @@ async function call(body){
   return j;
 }
 /* više čitanja u istom trenutku → jedan zahtjev prema mostu */
-let batch=null;const solo=new Set();
+let batch=null;
+/* rasponi kojih nema u tablici (npr. list koji ne postoji) – pamte se 12 h da ne usporavaju svako osvježavanje */
+const MK="ic_most_miss";let miss={};try{miss=JSON.parse(localStorage.getItem(MK)||"{}")}catch(e){}
+const missSave=()=>{try{localStorage.setItem(MK,JSON.stringify(miss))}catch(e){}};
+const isMiss=r=>miss[r]&&Date.now()-miss[r]<12*3600e3;
 function getRange(range){
-  if(solo.has(range))return call({op:"get",range}).then(j=>((j.results||[])[0]||{}).values||[]);
+  if(isMiss(range))return Promise.reject({code:"tool_error",message:"Raspon ne postoji: "+range});
   return new Promise((res,rej)=>{
     if(!batch){batch=[];setTimeout(async()=>{const b=batch;batch=null;
       try{const j=await call({op:"get",ranges:b.map(x=>x.range)});b.forEach((x,i)=>x.res(((j.results||[])[i]||{}).values||[]))}
       catch(e){ /* jedan neispravan raspon ruši cijeli paket – tada svaki zasebno */
         if(b.length===1||e.code!=="tool_error"){b.forEach(x=>x.rej(e));return}
-        await Promise.all(b.map(async x=>{try{const j=await call({op:"get",range:x.range});x.res(((j.results||[])[0]||{}).values||[])}catch(e2){if(e2&&e2.code==="tool_error")solo.add(x.range);x.rej(e2)}}))}},25)}
+        await Promise.all(b.map(async x=>{try{const j=await call({op:"get",range:x.range});x.res(((j.results||[])[0]||{}).values||[])}catch(e2){if(e2&&e2.code==="tool_error"){miss[x.range]=Date.now();missSave()}x.rej(e2)}}))}},25)}
     batch.push({range,res,rej});
   });
 }
