@@ -1783,6 +1783,20 @@ main.enter>*,main.enter .card,main.enter .li,main.enter .slot,#main.enter .card,
 .tline .slot:not(.donesec){padding-bottom:14px;border-bottom:1px solid var(--line)}
 .tline .slot:not(.donesec):last-of-type{border-bottom:0}
 .tline .slot .grid{gap:12px!important}
+
+/* ===== v260 – kompaktnije kartice na Danas, 🏋️ desno uz zadnje ime ===== */
+.tline .card.clean{padding:10px 12px!important;border-radius:18px!important;min-height:0!important}
+.tline .card .cnh{margin:0 0 8px!important;gap:10px!important;align-items:center!important;min-height:0!important}
+.tline .card .cnh .av{width:30px!important;height:30px!important;font-size:.7rem!important;flex:none}
+.tline .card .cnt .cnm{font-size:1rem!important}
+.tline .card .cact{gap:8px!important;margin-top:0!important}
+.tline .card .cact .btn{min-height:34px!important;padding:6px 10px!important;font-size:.85rem!important;white-space:nowrap!important}
+.tline .card .cact .btn .ic{width:15px;height:15px}
+.tline .card .cnh .cdots{min-height:30px!important;padding:2px 6px!important}
+.tline .card .cnh .livebtn{margin-left:0!important;flex:none;order:99;min-height:32px!important;padding:2px 8px!important;font-size:1rem!important;border-radius:999px!important;background:var(--surface-2)!important;border:0!important;color:inherit!important}
+.tline .card .cnh .cdots{margin-left:auto}
+.tline .slot.now .card .cnh .livebtn{background:var(--accent)!important;color:#fff!important}
+.tline .slot:not(.donesec)>.slh{margin-top:10px!important}
 </style>
 
 <div class="wrap">
@@ -1856,6 +1870,8 @@ function errText(e){
   return "Nešto nije uspjelo ("+(c||"nepoznato")+"): "+(e&&e.message||"");
 }
 
+function liveIn(cs,btn){const n=cs.length-1;if(n<0)return cs;const c=cs[n];const a=c.indexOf('<div class="cnh">');const b=a<0?-1:c.indexOf('</div>',a);
+  if(b<0){cs[0]=btn+cs[0];return cs}cs[n]=c.slice(0,b)+btn+c.slice(b);return cs}
 async function get(range,fresh){
   const r=await mcp.callTool(SRV,"get_values",{spreadsheetId:SID,range},{cache:fresh?{refresh:true,staleTime:0}:{staleTime:60000}});
   const p=r.payload||{}; return (p.values)||[];
@@ -2516,7 +2532,7 @@ function vDanas(){
   const nowSlot=g=>isToday&&g.tm&&toMin(g.tm)!=null&&nowMin>=toMin(g.tm)-15&&nowMin<toMin(g.tm)+60;
   const _cut=h.length;
   if(groups.length&&isToday&&!S.swh){S.swh=1;h+=`<div class="swhint"><span>← povuci: otkaži</span><span>odrađeno: povuci →</span></div>`}
-  if(groups.length)h+=`<div class="tline">`+groups.map((g,gi)=>gapHtml(groups[gi-1],g)+(isToday&&gi===nowIdx?nowLine:"")+`<section class="slot${nowSlot(g)?" now":""}"><h3 class="slh">${g.tm?`<button class="chip time slx${(WS?S.dpane&&(S.dslot?g.items.every(x=>S.dslot.includes(x.cl.col)):g.items.length===1&&S.dsel===g.items[0].cl.col):g.items.every(x=>S.xa&&S.xa[x.cl.col]))?" on":""}" data-act="slotx" data-cols="${g.items.map(x=>x.cl.col).join(",")}" type="button" aria-label="Otvori sve treninge u ${esc(g.k)}">${esc(g.k.replace(/^0/,""))}</button><span class="slc">${g.items.length} ${g.items.length===1?"klijent":g.items.length<5?"klijenta":"klijenata"}</span>`:`<span class="chip">bez vremena</span>`}<button class="btn ghost sm livebtn" data-act="live" data-cols="${g.items.map(x=>x.cl.col).join(",")}" type="button" aria-label="Na treningu" title="Na treningu">🏋️</button></h3><div class="grid">`+g.items.map(card).join("")+`</div></section>`).join("")+(isToday&&nowIdx===groups.length?nowLine:"")+`</div>`;
+  if(groups.length)h+=`<div class="tline">`+groups.map((g,gi)=>gapHtml(groups[gi-1],g)+(isToday&&gi===nowIdx?nowLine:"")+`<section class="slot${nowSlot(g)?" now":""}"><h3 class="slh">${g.tm?`<button class="chip time slx${(WS?S.dpane&&(S.dslot?g.items.every(x=>S.dslot.includes(x.cl.col)):g.items.length===1&&S.dsel===g.items[0].cl.col):g.items.every(x=>S.xa&&S.xa[x.cl.col]))?" on":""}" data-act="slotx" data-cols="${g.items.map(x=>x.cl.col).join(",")}" type="button" aria-label="Otvori sve treninge u ${esc(g.k)}">${esc(g.k.replace(/^0/,""))}</button><span class="slc">${g.items.length} ${g.items.length===1?"klijent":g.items.length<5?"klijenta":"klijenata"}</span>`:`<span class="chip">bez vremena</span>`}</h3><div class="grid">`+liveIn(g.items.map(card),`<button class="btn ghost sm livebtn" data-act="live" data-cols="${g.items.map(x=>x.cl.col).join(",")}" type="button" aria-label="Na treningu" title="Na treningu">🏋️</button>`).join("")+`</div></section>`).join("")+(isToday&&nowIdx===groups.length?nowLine:"")+`</div>`;
   if(pending.length===0&&done.length)h+=`<div class="banner" style="background:var(--accent-soft)"><b>✓ Svi današnji treninzi su odrađeni.</b></div>`;
   const cxl=D.clients.filter(c=>/^\s*OTKAZ/i.test(D.cell(dayRow.r,c.col)));
   if(cxl.length)h+=`<section class="slot donesec"><h3 class="slh"><span class="chip due">✕ Otkazano · ${cxl.length}</span></h3><div class="list">${cxl.map(c=>{const st=cxGet(S.day,c.col);return `<div class="li"><span class="n">${esc(titleCase(c.name))}</span>${st?`<button class="btn ghost sm" data-act="cxundo" data-col="${c.col}" type="button">↺ Vrati trening</button>`:`<span class="status">otkazano</span>`}</div>`}).join("")}</div></section>`;
