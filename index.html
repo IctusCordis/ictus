@@ -3578,8 +3578,13 @@ let MONEY_ON=false,MONEY_T=null;
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
 function bioState(){return lsGet("td_bio_blocked")?"blocked":lsGet("td_bio")?"set":"new"}
+let BIO_AV=null;try{if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>BIO_AV=!!v,()=>BIO_AV=false);else BIO_AV=false}catch(e){BIO_AV=false}
+let BIO_BUSY=false;
 async function bioAuth(){
-  try{if(!window.PublicKeyCredential||!PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable||!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return "blocked"}catch(e){return "blocked"}
+  if(BIO_AV===false||!window.PublicKeyCredential)return "blocked";
+  if(BIO_AV===null){try{if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()))return "blocked"}catch(e){return "blocked"}}
+  BIO_BUSY=true;try{return await bioAuth2()}finally{setTimeout(()=>BIO_BUSY=false,1500)}}
+async function bioAuth2(){
   const ch=crypto.getRandomValues(new Uint8Array(32));const id=lsGet("td_bio");
   try{if(!id){const c=await navigator.credentials.create({publicKey:{challenge:ch,rp:{name:"ICTUS CORDIS"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"luka",displayName:"Luka"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000}});lsSet("td_bio",b64u(c.rawId));return "ok"}
     await navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:"public-key",id:unb64u(id),transports:["internal"]}],userVerification:"required",timeout:60000}});return "ok"}
@@ -3653,12 +3658,17 @@ window.addEventListener("pagehide",lockAway);window.addEventListener("blur",()=>
 window.addEventListener("pageshow",e=>{if(e.persisted&&lockOn()){UNLOCKED=false;showLock()}});
 async function moneyToggle(){if(MONEY_ON){MONEY_ON=false;clearTimeout(MONEY_T);render();return}
   let r=bioState()==="blocked"?"blocked":await bioAuth();if(r==="retry")r=await bioAuth();
-  if(r==="cancel"){toast("Iznosi ostaju skriveni.");return}
+  if(r==="cancel"){ /* Face ID nije prošao ili je prozor zatvoren → ponudi PIN */
+    if(!SETS_OK){try{await loadSets(true)}catch(e){}}
+    if(!pinGet()){toast("Iznosi ostaju skriveni.");return}
+    if(!await pinSheet())return;r="ok"}
   if(r==="blocked"){if(!lsGet("td_bio_blocked"))lsSet("td_bio_blocked","1");
     if(!SETS_OK){try{await loadSets(true)}catch(e){toast("Ne mogu provjeriti PIN – pokušaj za koju sekundu.");return}}
     if(!await pinSheet())return}
-  MONEY_ON=true;haptic();clearTimeout(MONEY_T);MONEY_T=setTimeout(()=>{MONEY_ON=false;render()},5*60*1000);render()}
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&MONEY_ON){MONEY_ON=false;try{render()}catch(e){}}});
+  MONEY_ON=true;MONEY_UNTIL=Date.now()+15*60*1000;haptic();clearTimeout(MONEY_T);MONEY_T=setTimeout(()=>{MONEY_ON=false;render()},15*60*1000);render()}
+let MONEY_UNTIL=0;
+/* iznosi se skrivaju kad aplikacija ode u pozadinu, osim dok traje Face ID i 15 min nakon otključavanja */
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&MONEY_ON&&!BIO_BUSY&&Date.now()>MONEY_UNTIL){MONEY_ON=false;try{render()}catch(e){}}});
 function successPop(txt,icon){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const o=document.createElement("div");o.className="okpop";o.setAttribute("aria-hidden","true");
   o.innerHTML=`<div class="okc${icon?" okt":""}">${icon?ic(icon,"okbig"):`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg>`}<b>${esc(txt||"Spremljeno")}</b></div>`;document.body.appendChild(o);setTimeout(()=>o.classList.add("out"),1050);setTimeout(()=>o.remove(),1400)}
 function editErr(err,prefix){const msg=(prefix||"")+errText(err);const p=$("#edpanel");
