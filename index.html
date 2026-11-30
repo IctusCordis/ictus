@@ -51,7 +51,8 @@ function getRange(range){
   if(isMiss(range))return Promise.reject({code:"tool_error",message:"Raspon ne postoji: "+range});
   return new Promise((res,rej)=>{
     if(!batch){batch=[];setTimeout(async()=>{const b=batch;batch=null;
-      try{const j=await call({op:"get",ranges:b.map(x=>x.range)});b.forEach((x,i)=>x.res(((j.results||[])[i]||{}).values||[]))}
+      try{const j=await call({op:"get",ranges:b.map(x=>x.range)});b.forEach((x,i)=>{const it=(j.results||[])[i]||{};
+        if(it.error){miss[x.range]=Date.now();missSave();x.rej({code:"tool_error",message:it.error})}else x.res(it.values||[])})}
       catch(e){ /* jedan neispravan raspon ruši cijeli paket – tada svaki zasebno */
         if(b.length===1||e.code!=="tool_error"){b.forEach(x=>x.rej(e));return}
         await Promise.all(b.map(async x=>{try{const j=await call({op:"get",range:x.range});x.res(((j.results||[])[0]||{}).values||[])}catch(e2){if(e2&&e2.code==="tool_error"){miss[x.range]=Date.now();missSave()}x.rej(e2)}}))}},25)}
@@ -70,7 +71,7 @@ const mcp={async callTool(server,tool,input,opts){
     return {payload:{range:input.range,values:JSON.parse(JSON.stringify(v))}};
   }
   if(tool==="update_values"){const vals=input.values||[];const j=await call({op:"update",range:input.range,values:vals},60000);cache.clear();
-    written.set(input.range,{t:Date.now(),v:vals.map(r=>r.map(x=>x==null?"":String(x).replace(/^'(?=[+=])/,"")))});return {payload:j}}
+    written.set(input.range,{t:Date.now(),v:Array.isArray(j.values)?j.values:vals.map(r=>r.map(x=>x==null?"":String(x).replace(/^'(?=[+=])/,"")))});return {payload:j}}
   if(tool==="download_file_content"){const ck="file:"+input.fileId;const hit=cache.get(ck);if(hit)return {payload:{content:hit.v}};
     const j=await call({op:"file",fileId:input.fileId});cache.set(ck,{t:Date.now(),v:j.base64});return {payload:{content:j.base64,mimeType:j.mimeType}}}
   throw {code:"tool_error",message:"Ova radnja nije dostupna u samostalnoj verziji."};
