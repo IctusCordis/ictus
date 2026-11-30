@@ -30,13 +30,13 @@ function keyScreen(msg){
   if(document.body)show();else document.addEventListener("DOMContentLoaded",show);
   return p;
 }
-async function raw(body,key){
-  const ac=new AbortController();const to=setTimeout(()=>ac.abort(),30000);let r;try{r=await fetch(MOST,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},body,{key})),redirect:"follow",signal:ac.signal})}finally{clearTimeout(to)}
+async function raw(body,key,ms){
+  const ac=new AbortController();const to=setTimeout(()=>ac.abort(),ms||30000);let r;try{r=await fetch(MOST,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},body,{key})),redirect:"follow",signal:ac.signal})}finally{clearTimeout(to)}
   const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error("most nije vratio podatke ("+r.status+")")}
 }
-async function call(body){
+async function call(body,ms){
   if(!gk())await keyScreen();
-  let j;try{j=await raw(body,gk())}catch(e){throw {code:"unavailable",retryable:true,message:"Nema veze s mostom ("+(e&&e.message||e)+")"}}
+  let j;try{j=await raw(body,gk(),ms)}catch(e){throw {code:"unavailable",retryable:true,message:"Nema veze s mostom ("+(e&&e.message||e)+")"}}
   if(j.error==="unauthorized"){sk("");keyScreen("Ključ više ne vrijedi – upiši novi.");throw {code:"not_granted",message:"Neispravan ključ."}}
   if(j.error)throw {code:"tool_error",message:j.error};
   return j;
@@ -58,16 +58,19 @@ function getRange(range){
     batch.push({range,res,rej});
   });
 }
-const cache=new Map();
+const cache=new Map(),written=new Map();
 const mcp={async callTool(server,tool,input,opts){
   const c=opts&&opts.cache;
   if(tool==="get_values"){
     const hit=cache.get(input.range);
+    /* upravo upisano (most je potvrdio upis i flush) → provjera upisa ne treba novi poziv */
+    const wr=written.get(input.range);if(wr&&Date.now()-wr.t<10000)return {payload:{range:input.range,values:JSON.parse(JSON.stringify(wr.v))}};
     if(c&&!c.refresh&&hit&&Date.now()-hit.t<(c.staleTime||0))return {payload:{range:input.range,values:JSON.parse(JSON.stringify(hit.v))}};
     const v=await getRange(input.range);cache.set(input.range,{t:Date.now(),v});
     return {payload:{range:input.range,values:JSON.parse(JSON.stringify(v))}};
   }
-  if(tool==="update_values"){const j=await call({op:"update",range:input.range,values:input.values||[]});cache.clear();return {payload:j}}
+  if(tool==="update_values"){const vals=input.values||[];const j=await call({op:"update",range:input.range,values:vals},60000);cache.clear();
+    written.set(input.range,{t:Date.now(),v:vals.map(r=>r.map(x=>x==null?"":String(x).replace(/^'(?=[+=])/,"")))});return {payload:j}}
   if(tool==="download_file_content"){const ck="file:"+input.fileId;const hit=cache.get(ck);if(hit)return {payload:{content:hit.v}};
     const j=await call({op:"file",fileId:input.fileId});cache.set(ck,{t:Date.now(),v:j.base64});return {payload:{content:j.base64,mimeType:j.mimeType}}}
   throw {code:"tool_error",message:"Ova radnja nije dostupna u samostalnoj verziji."};
@@ -1823,6 +1826,8 @@ main.enter>*,main.enter .card,main.enter .li,main.enter .slot,#main.enter .card,
  45%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,60,60,0))}}
 header svg.logo,#brandbtn svg.logo{animation:lubdub 1.6s ease-in-out infinite!important;transform-origin:50% 55%!important}
 @media (prefers-reduced-motion:reduce){header svg.logo,#brandbtn svg.logo{animation:lubdub 1.6s ease-in-out infinite!important}}
+.banner.qbar{height:auto!important;overflow:visible!important;border-radius:16px!important;padding:12px 14px!important;margin:0 0 12px!important;display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+:root[data-theme="dark"] .banner.qbar{background:rgba(255,106,85,.14)!important;border:1px solid rgba(255,106,85,.35)!important;color:#f4eef0}
 </style>
 
 <div class="wrap">
