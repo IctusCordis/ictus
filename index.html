@@ -1807,6 +1807,7 @@ main.enter>*,main.enter .card,main.enter .li,main.enter .slot,#main.enter .card,
 .tline .grid>.lvout{background:rgba(255,255,255,.08)!important}
 @media (max-width:700px){.tline .slot:not(.donesec) .grid{grid-template-columns:minmax(0,1fr)!important}}
 .tline .grid>.card{min-width:0}
+:root .tline .slot.now:not(.donesec)>.slh .chip.time,:root[data-style] .tline .slot.now:not(.donesec)>.slh .chip.time,:root .tline .slot.now:not(.donesec)>.slh [data-act="slotx"]{background:none!important;color:var(--accent)!important;box-shadow:none!important;border:0!important}
 </style>
 
 <div class="wrap">
@@ -2451,7 +2452,7 @@ function vLive(){
   const dn=doneGet(L.day);const cl0=D.clients.find(c=>c.col===cols[0]);const tm=timeOf(D.cell(dr.r,cols[0]))||termin(cl0,dr.date);
   const col=cols[L.i];const cl=D.clients.find(c=>c.col===col);const t=D.cell(dr.r,col);
   if(!S.edit||S.edit.col!==col||S.edit.r!==dr.r)S.edit={col,r:dr.r,text:nl(t),orig:t,ex:"",kg:""};
-  let h=`<div class="live lv2"><div class="lvh"><button class="lvback" data-act="liveexit" type="button" aria-label="Natrag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lvc"><span>Na treningu${tm?" · "+esc(String(tm).replace(/^(\d):/,"0$1:")):""}</span><b data-lvt="${L.t0}">${lvClock(L.t0)}</b></div><span class="lvsp"></span></div>`;
+  let h=`<div class="live lv2"><div class="lvh"><button class="lvback" data-act="liveexit" type="button" aria-label="Natrag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lvc"><span>Na treningu${tm?" · "+esc(String(tm).replace(/^(\d):/,"0$1:")):""}</span></div><span class="lvsp"></span></div>`;
   if(cols.length>1)h+=`<div class="lvtabs" role="tablist">${cols.map((c,i)=>{const x=D.clients.find(y=>y.col===c);return `<button type="button" role="tab" aria-selected="${i===L.i}" class="lvtab${i===L.i?" on":""}${dn[c]?" ok":""}" data-act="livetab" data-i="${i}">${esc(titleCase(x.name).split(" ")[0])}${dn[c]?" ✓":""}</button>`}).join("")}</div>`;
   h+=`<div class="lvbody">${gBtns(cl)?`<div class="cgq">${gBtns(cl)}</div>`:""}${vEdit()}</div>`;
   h+=`<div class="lvfoot"><button class="btn lvsave" data-act="edsave" type="button" ${S.edit&&S.edit.saving?"disabled":""}>${S.edit&&S.edit.saving?"Spremam…":"Spremi kilaže"}</button><button class="btn primary lvdone" data-act="livedone" type="button">${dn[col]?"✓ Gotovo":"Završi trening"}</button></div>`;
