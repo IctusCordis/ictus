@@ -1495,7 +1495,7 @@ body.scrolled #htitle{opacity:1;transform:translateY(-50%)}
 .kbr span{font-size:.92rem}
 /* čuvar zaslona */
 #saver{position:fixed;inset:0;z-index:300;background:radial-gradient(1200px 800px at 30% 20%,#2a0f1c 0%,#0b0710 55%,#000 100%);color:#fff;display:grid;place-items:center;cursor:none;animation:svIn .6s ease both;-webkit-user-select:none;user-select:none}
-#saver.out{animation:svOut .38s ease both}
+#saver.out{animation:svOut .38s ease both}#saver{touch-action:none}
 @keyframes svIn{from{opacity:0}to{opacity:1}}@keyframes svOut{to{opacity:0;transform:scale(1.03)}}
 .svc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:transform 4s ease-in-out}
 .svlogo{width:64px;height:64px;margin-bottom:6px;animation:svBeat 1.6s ease-in-out infinite}.svlogo svg{width:100%;height:100%}
@@ -2426,8 +2426,14 @@ function showSaver(){if($("#saver")||!D)return;useHit("cuvar");closeCtx();const 
   let k=0;const tick=()=>{if(!$("#saver"))return;k++;const c=o.querySelector(".svc");const keep=c?c.style.transform:"";o.innerHTML=saverHTML();const c2=o.querySelector(".svc");if(c2&&keep)c2.style.transform=keep;
     if(k%30===0&&c2){const dx=(Math.random()*2-1)*Math.min(90,innerWidth*.12),dy=(Math.random()*2-1)*Math.min(70,innerHeight*.1);c2.style.transform=`translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px)`}};
   SAVER_T=setInterval(tick,1000);let wl=null;
-  const bye=e=>{if(e)e.preventDefault();clearInterval(SAVER_T);SAVER_T=null;o.classList.add("out");setTimeout(()=>o.remove(),380);removeEventListener("keydown",kb,true);SAVER_LAST=Date.now()};
-  const kb=e=>{e.preventDefault();e.stopPropagation();bye()};o.addEventListener("pointerdown",bye);addEventListener("keydown",kb,true)}
+  const bye=e=>{if(o._bye)return;o._bye=1;if(e){e.preventDefault();e.stopPropagation()}clearInterval(SAVER_T);SAVER_T=null;o.classList.add("out");saverSwallow();setTimeout(()=>o.remove(),380);removeEventListener("keydown",kb,true);SAVER_LAST=Date.now()};
+  const kb=e=>{e.preventDefault();e.stopPropagation();bye()};o.addEventListener("pointerdown",bye);o.addEventListener("touchstart",bye,{passive:false});addEventListener("keydown",kb,true)}
+/* dodir kojim se budi čuvar zaslona ne smije „proći” do onoga što je iza njega (polje, gumb, tipkovnica) */
+function saverSwallow(){const until=Date.now()+800;const stop=e=>{if(Date.now()>until)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()};
+  const foc=e=>{if(Date.now()>until)return;try{e.target&&e.target.blur&&e.target.blur()}catch(_){}};
+  const evs=["pointerup","mouseup","mousedown","touchend","click","dblclick","contextmenu"];evs.forEach(ev=>addEventListener(ev,stop,{capture:true,passive:false}));addEventListener("focusin",foc,true);
+  try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))a.blur()}catch(_){}
+  setTimeout(()=>{evs.forEach(ev=>removeEventListener(ev,stop,{capture:true}));removeEventListener("focusin",foc,true)},900)}
 ["pointerdown","keydown","touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{SAVER_LAST=Date.now()},{passive:true,capture:true}));
 addEventListener("scroll",()=>{SAVER_LAST=Date.now()},{passive:true});
 setInterval(()=>{if(document.hidden||$("#saver")||$("#applock")||$("#gtimer")||$("#splash")||!D)return;if(S.live||S.edit||S.adding||S.newcl)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
