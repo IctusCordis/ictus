@@ -3512,8 +3512,13 @@ function voiceMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecogn
     r.onresult=ev=>{let t="";for(const x of ev.results)t+=x[0].transcript;if(v)v.value=t};
     r.onerror=ev=>{if(b)b.classList.remove("rec");if(v)v.focus();toast(ev.error==="not-allowed"||ev.error==="service-not-allowed"?"Mikrofon ovdje nije dopušten – koristi mikrofon na tipkovnici.":"Nisam čuo – pokušaj ponovo.")};
     r.onend=()=>{if(b)b.classList.remove("rec");if(v&&v.value.trim())voiceApply()};r.start()}catch(err){if(v)v.focus();toast("Dodirni mikrofon na tipkovnici i izgovori kilaže.")}}
-function lastFor(cl,name,mi,nm,beforeR){const N=String(name||"").toUpperCase().trim();if(!N)return null;
-  for(let i=cl.tr.length-1;i>=0;i--){const x=cl.tr[i];if(x.r>=beforeR)continue;const u=pairUnits(x.t,nm).find(u=>String(u.names[mi]).toUpperCase().trim()===N&&u.kgs[mi]);if(u)return {kg:u.kgs[mi],date:x.date}}
+/* osnovni naziv vježbe bez napomena u zagradi: „LEG PRESS (BEZBOLNA DUBINA)” i „LEG PRESS” su ista vježba */
+function exBase(n){try{return exKey(String(n||"").replace(/\((?![^)]*\d\s*kg)[^)]*\)/gi," "))}catch(e){return String(n||"").toUpperCase().trim()}}
+function lastFor(cl,name,mi,nm,beforeR){const N=String(name||"").toUpperCase().trim();if(!N)return null;const B=exBase(N);
+  /* zadnji put kad je rađena ista vježba – i kad je u rasporedu pisalo s napomenom (npr. BEZBOLNA DUBINA, SA STEPERA) */
+  for(let i=cl.tr.length-1;i>=0;i--){const x=cl.tr[i];if(x.r>=beforeR)continue;const units=pairUnits(x.t,nm);
+    const u=units.find(u=>String(u.names[mi]).toUpperCase().trim()===N&&u.kgs[mi])||units.find(u=>u.kgs[mi]&&exBase(u.names[mi])===B);
+    if(u){const nmU=String(u.names[mi]).toUpperCase().trim();return {kg:u.kgs[mi],date:x.date,variant:nmU!==N?String(u.names[mi]).trim():""}}}
   if(nm===1){try{const sr=kgSeries(cl).find(s=>s.k===exKey(name));if(sr){const pts=sr.pts.filter(p=>p.r<beforeR);const p=pts[pts.length-1];if(p)return {kg:fmtKg(p.kg)+"kg"+(p.s?" "+p.s:""),date:p.date}}}catch(e){}}
   return null}
 /* +/− kilaža i +1 ponavljanje: mijenja broj na mjestu, ostatak teksta ostaje */
@@ -3936,7 +3941,12 @@ function kgFromPair(t,M){const out=[];const re=/([A-Za-zČĆŠŽĐčćšžđ][A-
     parts.forEach((p,i)=>{if(i>=M.length)return;const q=p.match(/^(\d+(?:[.,]\d+)?)\s*kg\s*(.*)$/i);if(!q)return;const n=names.length===parts.length?names[i]:names[0];if(!n||n.replace(/[^A-Za-zČĆŠŽĐčćšžđ]/g,"").length<2)return;
       out.push({k:exKey(n)+" · "+M[i],kg:parseFloat(q[1].replace(",",".")),s:q[2].trim(),mi:i})})}return out}
 function kgPts(cl,t){const M=pairMembers(cl);if(!M)return kgFromCell(t);const pair=kgFromPair(t,M);const plain=kgFromCell(String(t).replace(/\([^()]*\/[^()]*\)/g,"()"));return [...pair,...plain]}
-function kgFromCell(t){const out=[];const re=/([A-Za-zČĆŠŽĐčćšžđ][A-Za-zČĆŠŽĐčćšžđ .]*?)\s*\(\s*(\d+(?:[.,]\d+)?)\s*kg([^)]*)\)/gi;let m;
+function kgFromCell(t){const out=[];t=String(t||"");
+  /* „LEG PRESS (BEZBOLNA DUBINA)(130kg 5x8)”, „MRTVO (SA STEPERA)(85kg 5x8)” – napomena u zagradi prije kilaže */
+  const rq=/([A-Za-zČĆŠŽĐčćšžđ][A-Za-zČĆŠŽĐčćšžđ .]*?)\s*\(([^()\d]+)\)\s*\(\s*(\d+(?:[.,]\d+)?)\s*kg([^)]*)\)/gi;let q;
+  while((q=rq.exec(t))){const n=q[1].replace(/^\s*SS\s+/i,"").trim();if(n.replace(/[^A-Za-zČĆŠŽĐčćšžđ]/g,"").length<2)continue;out.push({k:exKey(n+" ("+q[2].trim()+")"),kg:parseFloat(q[3].replace(",",".")),s:q[4].replace(/^\s*kg\b/i,"").trim()})}
+  t=t.replace(rq," ");
+  const re=/([A-Za-zČĆŠŽĐčćšžđ][A-Za-zČĆŠŽĐčćšžđ .]*?)\s*\(\s*(\d+(?:[.,]\d+)?)\s*kg([^)]*)\)/gi;let m;
   while((m=re.exec(t))){const n=m[1].replace(/^\s*SS\s+/i,"").trim();if(n.replace(/[^A-Za-zČĆŠŽĐčćšžđ]/g,"").length<2)continue;out.push({k:exKey(n),kg:parseFloat(m[2].replace(",",".")),s:m[3].replace(/^\s*kg\b/i,"").trim()})}return out}
 function kgFromNote(t){const out=[];
   for(let l of lines(t)){l=l.replace(/\s+/g," ");let m=l.match(/^([a-zčćšžđ][a-zčćšžđ .]*?)\s*(\d+(?:[.,]\d+)?)\s*(kg)?\b\s*(.*)$/i),n,kg,rest,isKg;
@@ -4035,8 +4045,11 @@ function nextSug(k,kg,s){s=String(s||"").trim();const m=s.match(/^(\d+)\s*[x×]\
 function sugText(p){return fmtKg(p.sug.kg)+"kg"+(p.sug.s?" "+p.sug.s:"")}
 function nextKg(k,kg){const inc=kg<10?1:kg<30?2.5:(LOWER.test(k)&&kg>=60)?5:2.5;return Math.round((kg+inc)*10)/10}
 function progFor(cl,t,row){
-  const M=new Map(kgSeries(cl).map(x=>[x.k,x]));const out=[];
-  for(const n of exNames(t)){const sr=M.get(exKey(n));if(!sr)continue;const pts=sr.pts.filter(p=>p.r!==row);if(!pts.length)continue;
+  const SR=kgSeries(cl);const M=new Map(SR.map(x=>[x.k,x]));const out=[];
+  for(const n of exNames(t)){const B=exBase(n);const all=SR.filter(x=>x.k===exKey(n)||exBase(x.k)===B);if(!all.length)continue;
+    /* ista vježba i s napomenom u zagradi (npr. BEZBOLNA DUBINA) – uzmi zadnje stvarno odrađeno */
+    const sr=all.length===1?all[0]:{k:(M.get(exKey(n))||all[0]).k,pts:all.flatMap(x=>x.pts).sort((a,b)=>(a.r-b.r))};
+    const pts=sr.pts.filter(p=>p.r!==row);if(!pts.length)continue;
     const last=pts[pts.length-1];const sug=nextSug(sr.k,last.kg,last.s);out.push({n,k:sr.k,last,sug,next:sug.kg})}
   return out;
 }
