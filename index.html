@@ -2274,6 +2274,8 @@ function setNav(o){NAV_OPEN=!!o;document.body.classList.toggle("navopen",NAV_OPE
 document.body.classList.toggle("navopen",NAV_OPEN);
 /* iPad: dodir bilo gdje izvan bočnog izbornika ga zatvara (taj dodir ništa drugo ne pokreće) */
 addEventListener("click",e=>{if(!NAV_OPEN||!sideNav())return;const t=e.target;if(!t||!t.closest)return;
+  /* element se mogao preiscrtati (npr. strelica Klijenti / Alati) – gleda se gdje je prst, ne samo element */
+  if(!t.isConnected)return;{const sb=$("#sb");if(sb){const r=sb.getBoundingClientRect();if(e.clientX<=r.right&&e.clientX>=r.left-2)return}}
   if(t.closest("#sb,#sbbtn,#navgrip,#ctxm,.gsheet,.sheet,dialog,#saver,#applock,#mostkey,.toast"))return;
   if(t.closest("header"))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();haptic&&haptic();setNav(false)},true);
