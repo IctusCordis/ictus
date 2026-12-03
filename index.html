@@ -2616,12 +2616,13 @@ function vAdd(dayRow){
   const cl=D.clients.find(c=>c.col==a.col);
   if(cl){
     const opts=cl.prij?cl.prij.opts:[];
-    if(a.pick==null){const nx=opts.find(o=>!cl.prij.used.has(o.l));a.pick=nx?nx.l:(opts[0]&&opts[0].l)||"custom"}
+    if(a.pick==null){const nx=opts.find(o=>!cl.prij.used.has(o.l));if(nx)a.pick=nx.l;else{a.pick="custom";if(a.custom==null){try{const ax=autoExtra(cl,dayRow);if(ax){a.custom=ax.text;a.autoNote=ax.changed}}catch(e){}}}}
     const wk=weekTr(cl,dayRow.date).filter(x=>x.r!==dayRow.r);const wkTok=new Set();wk.forEach(x=>tokens(x.t).forEach(k=>wkTok.add(k)));
     h+=`<div class="opts">${opts.map(o=>{const rep=[...tokens(o.text)].filter(k=>wkTok.has(k));
       return `<button class="opt ${cl.prij.used.has(o.l)?"used":""}" aria-pressed="${a.pick===o.l}" data-act="pick" data-l="${o.l}" type="button"><span class="l">${o.l}</span><span style="min-width:0">${esc(exercises(o.text).join(" · "))}
       <span class="chips" style="margin-top:4px">${cl.prij.used.has(o.l)?`<span class="chip">iskorišteno</span>`:""}${rep.length?`<span class="chip warn">ponavlja se: ${esc(rep.join(", "))}</span>`:""}</span></span></button>`}).join("")}
       <button class="opt" aria-pressed="${a.pick==="custom"}" data-act="pick" data-l="custom" type="button"><span class="l">✎</span><span>Vlastiti trening</span></button></div>`;
+    if(a.pick==="custom"&&a.autoNote)h+=`<div class="status" style="margin:6px 0">Svi prijedlozi ovog tjedna su iskorišteni – složen je novi trening bez ponavljanja vježbi iz ovog tjedna${a.autoNote.length?" ("+esc(a.autoNote.join(", "))+")":""}. Provjeri prije spremanja.</div>`;
     if(a.pick==="custom")h+=`<label class="f" for="addtxt">Trening (redovi kao u tablici)<textarea id="addtxt" rows="3" style="font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px">${esc(a.custom||"1. \n2. ")}</textarea></label>`;
     if(SAMPLE)h+=`<div class="ask"><label class="f" for="addask">Pitaj Claudea za drugi prijedlog<input type="text" id="addask" placeholder="npr. lakši trening, boli ga koljeno" value="${esc(a.ask||"")}"></label><button class="btn" data-act="addask" type="button" ${a.asking?"disabled":""}>${a.asking?"Claude razmišlja…":"Pitaj Claudea"}</button></div>`;
     h+=`<div class="row"><label class="f" for="addtime">Vrijeme (neobavezno)<input type="time" id="addtime" value="${esc(a.time||"")}"></label></div>`;
@@ -3430,7 +3431,7 @@ function vSlot(dr){const P=S.slot;const sel=P.items.filter(i=>i.on);
   ${rest.length?`<details class="slrest"><summary>Ostali klijenti (${rest.length})</summary><div class="list">${rest.map(([i,ix])=>li(i,ix)).join("")}</div></details>`:""}
   <div class="row"><button class="btn primary" data-act="slotwrite" type="button" ${sel.length&&!P.saving?"":"disabled"}>${P.saving?"Upisujem…":`Upiši označene (${sel.length})`}</button><button class="btn ghost" data-act="slotcl" type="button">Odustani</button><button class="btn ghost sm" data-act="slot1" type="button">Vlastiti trening za jednog klijenta</button></div></section>`}
 function doSlotWrite(){const P=S.slot;const dr=D.rows.find(x=>x.r===P.r);const sel=P.items.filter(i=>i.on&&i.pick);if(!dr||!sel.length)return;
-  const items=sel.map(i=>{const cl=D.clients.find(c=>c.col===i.col);return {cl,dr,txt:cellText(cl,dr,i.pick.text,P.time),mark:`${i.pick.l}→${dm(dr.date)}`}}).filter(x=>!isTraining(D.cell(dr.r,x.cl.col)));
+  const items=sel.map(i=>{const cl=D.clients.find(c=>c.col===i.col);return {cl,dr,txt:cellText(cl,dr,i.pick.text,P.time),mark:i.pick.auto?null:`${i.pick.l}→${dm(dr.date)}`}}).filter(x=>!isTraining(D.cell(dr.r,x.cl.col)));
   S.slot=null;if(items.length)addOptimistic(items);else render()}
 const DFULL=["Ponedjeljak","Utorak","Srijeda","Četvrtak","Petak"];
 async function doMove(col,fromR,toR,time){const cl=D.clients.find(c=>c.col===col);const fr=D.rows.find(x=>x.r===fromR),to=D.rows.find(x=>x.r===toR);if(!cl||!fr||!to)return;
@@ -3835,8 +3836,35 @@ function terminInfo(cl,d){const t=String(cl.kont.termin||"").trim();if(!t)return
   const di=(d.getUTCDay()+6)%7;const ab=["PON","UTO","SRI","ČET","PET"][di];
   const m=t.toUpperCase().replace(/\bCET/g,"ČET").match(new RegExp(ab+"\\w*\\s*(\\d{1,2}:\\d{2})"));if(m)return {kind:"day",tm:m[1]};
   const s1=t.match(/^\s*(\d{1,2}:\d{2})\s*$/);return s1?{kind:"any",tm:s1[1]}:null}
+/* ---------- dodatni trening kad su svi prijedlozi tjedna iskorišteni: bez ponavljanja vježbi iz tog tjedna ---------- */
+const KNEE_RE=/CUCANJ|ČUČANJ|LEG PRESS|BUGAR|SPLIT|ISKORAK|STR\.? ?ISK|STEP|FFESS|B\.? ?ISK|NAGAZNI/i,HIP_RE=/MRTVO|LO[ZŽ]E|RDL|HIP ?T|HIPEREK|^MOST/i;
+function trKind(t){const f=(exercises(t)[0]||"").split(/,|\bSS\b/)[0]||"";return KNEE_RE.test(f)?"K":HIP_RE.test(f)?"H":""}
+function sexBan(cl,name){const sp=String((cl.prof||{}).spol||"").toUpperCase().trim();const n=String(name||"").toUpperCase().trim();
+  if(sp==="Ž"||sp==="Z")return /^(BIC|TRIC|BICEPS|TRICEPS|TRIC OVER)\b/.test(n);
+  if(sp==="M")return /HIPEREK|HIPERESK|^MOST\b|^HIP\b|^HIP T|HIP THRUST/.test(n);return false}
+function exCatOf(name){try{const B=exBase(name);const v=(D.VJ||[]).find(v=>exBase(v.k)===B)||(D.VJ||[]).find(v=>B.startsWith(exBase(v.k)+" "));return v?String(v.kat||"").toUpperCase().trim():""}catch(e){return ""}}
+function autoExtra(cl,dr){const wk=new Set();const wkB=new Set();weekTr(cl,dr.date).forEach(x=>{if(x.r!==dr.r)tokens(x.t).forEach(k=>{wk.add(k);wkB.add(exBase(k))})});
+  const prev=cl.tr.filter(x=>x.date<dr.date&&x.r!==dr.r);const last=prev[prev.length-1];const want=last?(trKind(last.t)==="K"?"H":trKind(last.t)==="H"?"K":""):"";
+  const P=cl.prij;let cands=(P&&P.opts||[]).map(o=>o.text);
+  if(!cands.length)cands=prev.slice(-12).map(x=>x.t);
+  const repOf=t=>[...tokens(t)].filter(k=>wkB.has(exBase(k))).length;
+  cands=cands.filter(Boolean).sort((a,b)=>((want&&trKind(a)!==want)-(want&&trKind(b)!==want))||(repOf(a)-repOf(b)));
+  const base=cands[0];if(!base)return null;
+  /* repertoar klijenta: vježbe iz zadnjih ~3 mjeseca i prijedloga, od novijih prema starijima */
+  const seen=new Map();const add=(t,w)=>tokens(t).forEach(k=>{const b=exBase(k);if(!seen.has(b))seen.set(b,{k,w})});
+  prev.slice(-36).reverse().forEach((x,i)=>add(x.t,i));(P&&P.opts||[]).forEach(o=>add(o.text,99));
+  const used=new Set();const changed=[];
+  const out=lines(noZ(base)).filter(l=>/^\d+\./.test(l)&&!/^\d+\.\s*[\d.\s]*(\(?PL\)?\.?)?$/i.test(l)).map(l=>{const m=l.match(/^(\d+\.\s*)(.*)$/);const parts=m[2].split(/\s*,\s*/);
+    return m[1]+parts.map(pt=>{const nm=pt.replace(/\s*\([^)]*\d[^)]*\)/g,"").trim();const segs=nm.split(/\s+SS\s+/i);
+      return segs.map(sg=>{const b=exBase(sg);if(!b)return sg;
+        if(!wkB.has(b)&&!sexBan(cl,sg)&&!used.has(b)){used.add(b);return sg}
+        const cat=exCatOf(sg);let best=null;
+        for(const [cb,v] of seen){if(wkB.has(cb)||used.has(cb)||sexBan(cl,v.k))continue;if(cat&&exCatOf(v.k)!==cat)continue;if(!cat)continue;if(KNEE_RE.test(sg)!==KNEE_RE.test(v.k))continue;best=v.k;break}
+        if(best){used.add(exBase(best));changed.push(sg+" → "+best);return best}
+        used.add(b);changed.push(sg+" (nema zamjene)");return sg}).join(" SS ")}).join(", ")});
+  return {l:"NOVI",text:out.join("\n"),rep:changed.some(c=>/nema zamjene/.test(c)),auto:true,changed}}
 function nextPick(cl,dr){const P=cl.prij;if(!P)return null;const wk=new Set();weekTr(cl,dr.date).forEach(x=>tokens(x.t).forEach(k=>wk.add(k)));
-  const open=P.opts.filter(o=>!P.used.has(o.l));const ok=open.find(o=>![...tokens(o.text)].some(k=>wk.has(k)));const o=ok||open[0];if(!o)return null;
+  const open=P.opts.filter(o=>!P.used.has(o.l));const ok=open.find(o=>![...tokens(o.text)].some(k=>wk.has(k)));const o=ok||open[0];if(!o){try{return autoExtra(cl,dr)}catch(e){return null}}
   return {l:o.l,text:o.text.trim().replace(/\s*\([^)]*\d\s*kg[^)]*\)/gi,""),rep:!ok}}
 function noZ(t){return String(t||"").split(/\r?\n/).filter(l=>!/^\s*Z\s*[.:]/i.test(l)).join("\n").trim()}
 function cellText(cl,dr,base,time){base=noZ(base);const blocks=lines(base).filter(l=>/^\d+\./.test(l)).length;const n=nextOrdinal(cl,dr.r);let out=base;if(n!=null)out+=`\n${blocks+1}. ${n}.`;if(time)out+=`\n${time}`;return out}
@@ -3862,7 +3890,7 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="plq"&&S.plan){
   document.querySelectorAll(".plsheet .li.plan").forEach(r=>{r.hidden=!!v&&!(r.dataset.nm||"").includes(v)});
   document.querySelectorAll(".plsheet .plsep").forEach(r=>{r.hidden=!!v});const nn=document.querySelector(".plsheet .plnone");if(nn)nn.hidden=!(v&&![...document.querySelectorAll(".plsheet .li.plan")].some(r=>!r.hidden))}});
 function doPlanWrite(){const dr=D.byKey[S.day];const P=S.plan;const sel=P.items.filter(i=>i.on&&i.pick);if(!dr||!sel.length)return;
-  const items=sel.map(i=>{const cl=D.clients.find(c=>c.col===i.col);return {cl,dr,txt:cellText(cl,dr,i.pick.text,i.time),mark:`${i.pick.l}→${dm(dr.date)}`}}).filter(x=>!isTraining(D.cell(dr.r,x.cl.col)));
+  const items=sel.map(i=>{const cl=D.clients.find(c=>c.col===i.col);return {cl,dr,txt:cellText(cl,dr,i.pick.text,i.time),mark:i.pick.auto?null:`${i.pick.l}→${dm(dr.date)}`}}).filter(x=>!isTraining(D.cell(dr.r,x.cl.col)));
   S.plan=null;if(items.length)addOptimistic(items);else render()}
 
 function clientCtx(cl,date){
