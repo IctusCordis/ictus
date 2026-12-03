@@ -2272,6 +2272,11 @@ function goBack(){
 let NAV_OPEN=false;try{NAV_OPEN=localStorage.getItem("td_nav")==="1"}catch(e){}
 function setNav(o){NAV_OPEN=!!o;document.body.classList.toggle("navopen",NAV_OPEN);try{localStorage.setItem("td_nav",NAV_OPEN?"1":"0")}catch(e){}if(D&&S.tab==="klijenti"&&S.client!=null)setTimeout(()=>{try{render()}catch(e){}},400);const bar=$("#sb");if(bar){bar.classList.remove("navdrag");bar.style.removeProperty("--nx")}setTimeout(()=>{try{syncPill(true)}catch(e){}},30)}
 document.body.classList.toggle("navopen",NAV_OPEN);
+/* iPad: dodir bilo gdje izvan bočnog izbornika ga zatvara (taj dodir ništa drugo ne pokreće) */
+addEventListener("click",e=>{if(!NAV_OPEN||!sideNav())return;const t=e.target;if(!t||!t.closest)return;
+  if(t.closest("#sb,#sbbtn,#navgrip,#ctxm,.gsheet,.sheet,dialog,#saver,#applock,#mostkey,.toast"))return;
+  if(t.closest("header"))return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();haptic&&haptic();setNav(false)},true);
 (function(){const grip=document.createElement("button");grip.id="navgrip";grip.type="button";grip.setAttribute("aria-label","Prikaži izbornik");grip.onclick=()=>{haptic();setNav(true)};document.body.appendChild(grip);
   let st=null;
   addEventListener("touchstart",e=>{if(!sideNav()||e.touches.length!==1)return;const t=e.touches[0];const bar=$("#sb");if(!bar)return;const br=bar.getBoundingClientRect();
