@@ -2423,7 +2423,7 @@ function showKeys(hold){let o=$("#kbhelp");if(o){if(!hold)o.remove();return}o=do
 let SAVER_T=null,SAVER_LAST=Date.now();
 const SV_DANI=["nedjelja","ponedjeljak","utorak","srijeda","četvrtak","petak","subota"],SV_MJ=["siječnja","veljače","ožujka","travnja","svibnja","lipnja","srpnja","kolovoza","rujna","listopada","studenoga","prosinca"];
 function saverHTML(){const n=new Date();const hh=String(n.getHours()).padStart(2,"0"),mm=String(n.getMinutes()).padStart(2,"0");const now=hh+":"+mm;
-  const it=todayItems();const fut=it.filter(x=>x.tm&&x.tm>=now);const nt=fut.length?fut[0].tm:null;const grp=nt?fut.filter(x=>x.tm===nt):[];
+  const it=todayItems();const dn=(()=>{try{return doneGet(dkey(today()))||{}}catch(e){return {}}})();const fut=it.filter(x=>x.tm&&x.tm>=now&&!dn[x.cl.col]);const nt=fut.length?fut[0].tm:null;const grp=nt?fut.filter(x=>x.tm===nt):[];
   const logo=(document.querySelector("#brandbtn svg.logo")||{}).outerHTML||"";
   return `<div class="svc"><div class="svlogo">${logo}</div><div class="svclock">${hh}<span class="svcol">:</span>${mm}</div><div class="svdate">${(d=>d[0].toUpperCase()+d.slice(1))(SV_DANI[n.getDay()])}, ${n.getDate()}. ${SV_MJ[n.getMonth()]}</div>
     ${nt?`<div class="svnext"><span>Sljedeći trening</span><b>${nt} · ${esc(grp.map(x=>titleCase(x.cl.name).split(" ")[0]).join(", "))}</b></div>`:it.length?`<div class="svnext"><span>Današnji treninzi su gotovi</span><b>${it.length} ${it.length===1?"trening":it.length<5?"treninga":"treninga"} danas 💪</b></div>`:`<div class="svnext"><span>Danas nema treninga</span><b>Odmor ☕</b></div>`}
