@@ -35,6 +35,22 @@ ol.ex{list-style:none;margin:0;padding:0}ol.ex li{display:flex;gap:8px;padding:5
 .btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;width:38px;height:38px;font-size:16px}
 .vxstage{margin:10px auto 6px;width:min(320px,80vw);aspect-ratio:1;border-radius:20px;background:var(--surface-2);--vxf:var(--ink);--vxa:var(--accent);--vxb:color-mix(in srgb,var(--ink) 35%,transparent);--vxg:color-mix(in srgb,var(--muted) 55%,transparent)}.vxbig{width:100%;height:100%;display:block}
 .vxcue{margin:12px 0 0;padding-left:20px;line-height:1.55}
+
+.blks{display:flex;flex-direction:column;gap:12px}.blk{display:flex;gap:10px}.bn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface-2);color:var(--muted);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:12px}
+.hero .bn{background:rgba(255,255,255,.25);color:#fff}
+.bl{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px 10px 7px 7px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.it:active{transform:scale(.985)}
+.it .th{width:40px;height:40px;flex:none;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;--vxf:var(--ink);--vxa:var(--accent);--vxb:color-mix(in srgb,var(--ink) 35%,transparent);--vxg:color-mix(in srgb,var(--muted) 55%,transparent)}
+.it .th svg{width:36px;height:36px}
+.it .tx{flex:1;min-width:0;display:flex;flex-direction:column}.it .tx b{font-size:15px;line-height:1.2}.it .tx small{color:var(--muted);font-size:12.5px;line-height:1.25;margin-top:1px}
+.it .ld{flex:none;font-weight:700;font-size:13px;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);white-space:nowrap}
+.ss{position:relative;display:flex;flex-direction:column;gap:6px;padding-left:12px;border-left:3px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:0}
+.sst{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:2px 0 -2px}
+.hero .it{background:rgba(255,255,255,.95);border-color:transparent;color:#1c1c1e}.hero .it .tx small{color:#6b6f76}.hero .it .th{background:#f1ede9;--vxf:#1c1c1e;--vxa:#e0434f;--vxb:rgba(28,28,30,.35);--vxg:rgba(28,28,30,.35)}
+.hero .ss{border-left-color:rgba(255,255,255,.7)}.hero .sst{color:#fff}
+.hero .exb{background:none;padding:0}
+.tr .d{margin-bottom:10px}
 </style></head><body><div class="wrap" id="app"><div class="top"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="v1" d="M23 31 V8" stroke-width="5.5"/><path class="v2" d="M31 28 C29 16 32 8 39 7 C46 6 51 11 51 18 L51 27" stroke-width="6.5"/><path class="v2" d="M35 8 V2.5 M40 6.5 V1.5 M45 7.5 L47 2.5" stroke-width="3"/><path class="v3" d="M37 29 C38 22 42 19 48 19" stroke-width="6"/><path class="v3" d="M46 19 L52 16 M47 20 L53 23" stroke-width="3"/></g><path class="b2" d="M17 33 C12 31 9 36 11 41 C13 39 15 36 17 33 Z"/><path class="b" d="M18 29 C11 34 10 46 16 54 C19 58 23 61 26 61 C35 58 46 51 51 42 C55 34 51 27 43 25.5 C35 24 26 25 18 29 Z"/><g class="cor" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M33 28 C35 38 33 49 27 58"/><path d="M34 39 C39 40 43 43 45 47"/><path d="M31 46 C26 46 21 48 18 51"/></g></svg><div><div class="brand">ICTUS CORDIS · LUKA STANIŠIĆ</div><h1 id="hi">Moj trening</h1></div></div><div class="skel"></div><div class="skel" style="height:90px"></div><div class="skel"></div></div>
 <script>
 const MOST="https://script.google.com/macros/s/AKfycbw_bJyj3ALXAbAkqHPBo364FzvW8njtPtfthzVPqO2JxwBaFvOEFWkUBk461pYARwWP/exec";
@@ -187,7 +203,10 @@ function parseRows(rows){let mon=null,year=2026,prevM=null;const out=[];
     if(ex.length)out.push({date,ord,pl,tm,ex})}
   return out}
 function exLine(l){return splitTop(l).map(tok=>tok.split(/(\s+SS\s+)/i).map((p,j)=>j%2?esc(p):vxWrap(p)).join("")).join(",")}
-function exList(ex){return `<ol class="ex">${ex.map((l,i)=>`<li><b>${i+1}.</b><span>${exLine(l)}</span></li>`).join("")}</ol>`}
+function exParse(tok){const par=[];const nm=tok.replace(/\(([^)]*)\)/g,(m,x)=>{par.push(x.trim());return " "}).replace(/\s+/g," ").trim();const load=par.filter(x=>/\d/.test(x)).join(" · "),qual=par.filter(x=>!/\d/.test(x)).join(", ");return {nm,load,qual}}
+function exItem(tok,hideLoad){const e=exParse(tok);if(!e.nm)return "";const vid=vxOf(e.nm),ok=vid&&VX[vid];const full=ok?VX[vid].n:"";const sub=[full&&vxNorm(full)!==vxNorm(e.nm)?full:"",e.qual?e.qual.toLowerCase():""].filter(Boolean).join(" · ");
+  return `<${ok?`button type="button" class="it vxi2" data-vx="${vid}" data-nm="${esc(e.nm)}"`:'div class="it"'}><span class="th">${ok?vxThumb(vid):""}</span><span class="tx"><b>${esc(e.nm)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span>${e.load&&!hideLoad?`<span class="ld">${esc(e.load.replace(/(\d)x(\d)/g,"$1×$2"))}</span>`:""}</${ok?"button":"div"}>`}
+function exList(ex,hideLoad){return `<div class="blks">${ex.map((l,i)=>`<div class="blk"><div class="bn">${i+1}</div><div class="bl">${splitTop(l).map(tok=>{const g=tok.split(/\s+SS\s+/i).filter(x=>x.trim());return g.length>1?`<div class="ss"><span class="sst">superserija</span>${g.map(x=>exItem(x,hideLoad)).join("")}</div>`:exItem(g[0]||"",hideLoad)}).join("")}</div></div>`).join("")}</div>`}
 function fmtD(d,long){const n=d.getUTCDate()+". "+MN[d.getUTCMonth()];return long?DN[d.getUTCDay()].replace(/^./,c=>c.toUpperCase())+", "+n:n}
 function kgItems(ex){const o=[];ex.forEach(l=>splitTop(l).forEach(tok=>tok.split(/\s+SS\s+/i).forEach(p=>{const m=p.match(/\(([^)]*?(\d+(?:[.,]\d+)?)\s*kg[^)]*)\)/i);if(!m)return;const nm=p.replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();if(!nm)return;o.push({nm,k:vxNorm(nm),kg:parseFloat(m[2].replace(",",".")),txt:m[1]})})));return o}
 function spark(pts){const W=200,H=44,p=4;const xs=pts.map((_,i)=>i),ys=pts.map(x=>x.kg);const y0=Math.min(...ys),y1=Math.max(...ys);const X=i=>p+(W-2*p)*(pts.length<2?0.5:i/(pts.length-1)),Y=v=>y1===y0?H/2:H-p-(H-2*p)*(v-y0)/(y1-y0);
@@ -197,7 +216,7 @@ function render(J){const all=parseRows(J.rows||[]);const now=new Date();const to
   const ime=String(J.ime||"").trim();document.title="Moj trening · "+(ime||"ICTUS CORDIS");
   let h=`<div class="top">${$("#app .top").innerHTML}</div>`;
   const nx=fut[0];
-  if(nx)h+=`<div class="card hero"><div class="lbl">${nx.date.getTime()===today?"Danas":"Sljedeći trening"}</div><div class="big">${fmtD(nx.date,true)}${nx.tm?" · "+esc(nx.tm):""}</div><div class="exb">${exList(nx.ex.map(l=>l.replace(/\s*\([^)]*\d\s*kg[^)]*\)/gi,"")))}</div></div>`;
+  if(nx)h+=`<div class="card hero"><div class="lbl">${nx.date.getTime()===today?"Danas":"Sljedeći trening"}</div><div class="big">${fmtD(nx.date,true)}${nx.tm?" · "+esc(nx.tm):""}</div><div class="exb">${exList(nx.ex,true)}</div></div>`;
   const y=now.getFullYear(),mo=now.getMonth();const inY=past.filter(x=>x.date.getUTCFullYear()===y).length,inM=past.filter(x=>x.date.getUTCFullYear()===y&&x.date.getUTCMonth()===mo).length;
   const wk=d=>{const t=d.getTime();const di=(d.getUTCDay()+6)%7;return t-di*864e5};const W=new Set(past.map(x=>wk(x.date)));let st=0;let c=wk(new Date(today));if(!W.has(c))c-=7*864e5;while(W.has(c)){st++;c-=7*864e5}
   const lastO=[...past].reverse().find(x=>x.ord!=null);const owe=lastO?(lastO.pl?0:lastO.ord):null;const cij=parseFloat(String(J.cijena||"").replace(",","."));
@@ -212,6 +231,7 @@ function render(J){const all=parseRows(J.rows||[]);const now=new Date();const to
   h+=`<div class="foot">Dodirni sličicu uz vježbu za animaciju izvedbe.<br>Ovaj link je samo tvoj – nemoj ga dijeliti.<br>Osvježeno ${new Date(J.t||Date.now()).toLocaleString("hr-HR",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}</div>`;
   $("#app").innerHTML=h}
 function niceName(s){s=String(s||"").trim().split(/\s+/)[0]||"";return s?s[0].toUpperCase()+s.slice(1).toLowerCase():""}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".vxi2");if(!b)return;e.preventDefault();vxOpen(b.dataset.vx,b.dataset.nm)});
 (async()=>{const m=(location.hash+"&"+location.search).match(/[#?&]k=([A-Za-z0-9_-]{20,64})/);
   if(!m){$("#app").innerHTML=`<div class="err">Ovaj link nije potpun. Javi se Luki za novi.</div>`;return}const t=m[1];const CK="ick_"+t;
   const show=J=>{render(J);const hi=$("#hi");if(hi)hi.textContent=J.ime?"Bok, "+niceName(J.ime)+"!":"Moj trening"};
