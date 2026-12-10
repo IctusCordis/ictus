@@ -183,8 +183,22 @@ function vxOf(name){const n0=String(name||"").split("/")[0];const k=vxNorm(n0);i
 const VX_TH={};
 function vxThumb(id){if(VX_TH[id])return VX_TH[id];const ex=VX[id];if(!ex)return"";const t=ex.thumb==null?(ex.k.length>1?1:0):ex.thumb;const P=vxPose(ex.k[t],ex);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const v of Object.values(P)){if(Array.isArray(v)){x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1])}}const sd=Math.max(x1-x0,y1-y0)+34,cx=(x0+x1)/2,cy=(y0+y1)/2;const vb=[cx-sd/2,cy-sd/2,sd,sd].map(n=>Math.round(n)).join(" ");return VX_TH[id]=`<svg viewBox="${vb}" aria-hidden="true">${vxDraw(Object.assign({},ex,{nofloor:1}),ex.k[t])}</svg>`}
 function vxWrap(piece){const id=vxOf(piece);if(!id||!VX[id])return esc(piece);const m=piece.match(/^(\s*)([\s\S]*?)(\s*)$/);return `${m[1]}<span class="vxw"><button type="button" class="vxi" data-vx="${id}" data-nm="${esc(m[2].replace(/\([^)]*\d\s*kg[^)]*\)/gi,"").trim())}" aria-label="Kako se izvodi: ${esc(VX[id].n)}">${vxThumb(id)}</button>${esc(m[2])}</span>${m[3]}`}
-function vxBtn(nm){try{if(lsGet("td_vx")==="0")return"";const id=vxOf(nm);return id&&VX[id]?`<button type="button" class="vxi vxl" data-vx="${id}" data-nm="${esc(String(nm).trim())}" aria-label="Kako se izvodi: ${esc(VX[id].n)}">${vxThumb(id)}</button>`:""}catch(e){return""}}
-function vxLine(l){try{if(lsGet("td_vx")==="0")return esc(l);const out=[];splitTop(l).forEach((tok,i)=>{const parts=tok.split(/(\s+SS\s+)/i);out.push(parts.map((p,j)=>j%2?esc(p):vxWrap(p)).join(""))});return out.join(",")}catch(e){return esc(l)}}
+function vxBtn(nm){return"";try{const id=vxOf(nm);return id&&VX[id]?`<button type="button" class="vxi vxl" data-vx="${id}" data-nm="${esc(String(nm).trim())}" aria-label="Kako se izvodi: ${esc(VX[id].n)}">${vxThumb(id)}</button>`:""}catch(e){return""}}
+function vxPlain(piece){const id=vxOf(piece);if(!id||!VX[id])return esc(piece);const m=piece.match(/^(\s*)([\s\S]*?)(\s*)$/);return `${m[1]}<span class="vxh" data-vx="${id}" data-nm="${esc(m[2].replace(/\([^)]*\d\s*kg[^)]*\)/gi,"").trim())}">${kgHi(m[2])}</span>${m[3]}`}
+/* kilaže u zagradi istaknute */
+function kgHi(t){return esc(t).replace(/\(([^()]*\d[^()]*)\)/g,'<span class="kgb">$1</span>')}
+function vxLine(l){try{const out=[];splitTop(l).forEach((tok,i)=>{const parts=tok.split(/(\s+SS\s+)/i);out.push(parts.map((p,j)=>j%2?esc(p):vxPlain(p)).join(""))});return out.join(",")}catch(e){return esc(l)}}
+/* v297: animacija na držanje 0,5 s ili dvostruki dodir */
+(()=>{let tm=null,sx=0,sy=0,last={el:null,t:0},fired=false;
+  const cancel=()=>{if(tm){clearTimeout(tm);tm=null}};
+  document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(".vxh");if(!el)return;fired=false;sx=e.clientX;sy=e.clientY;cancel();el.classList.add("hold");
+    tm=setTimeout(()=>{tm=null;fired=true;el.classList.remove("hold");try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}vxOpen(el.dataset.vx,el.dataset.nm)},500)},true);
+  document.addEventListener("pointermove",e=>{if(tm&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)){cancel();document.querySelectorAll(".vxh.hold").forEach(x=>x.classList.remove("hold"))}},true);
+  const up=e=>{cancel();document.querySelectorAll(".vxh.hold").forEach(x=>x.classList.remove("hold"));const el=e.target.closest&&e.target.closest(".vxh");if(!el||fired)return;
+    const now=Date.now();if(last.el===el&&now-last.t<350){last={el:null,t:0};vxOpen(el.dataset.vx,el.dataset.nm)}else last={el,t:now}};
+  document.addEventListener("pointerup",up,true);document.addEventListener("pointercancel",()=>{cancel()},true);
+  document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest(".vxh"))e.preventDefault()},true);
+  document.addEventListener("click",e=>{if(fired&&e.target.closest&&e.target.closest(".vxh")){e.preventDefault();e.stopPropagation();fired=false}},true)})();
 let VX_STOP=null;
 function vxOpen(id,nm){const ex=VX[id];if(!ex)return;vxClose();const o=document.createElement("div");o.className="gsheet vxsh";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",ex.n);
   const tx=nm&&vxNorm(nm)!==vxNorm(ex.n)?nm:"";
