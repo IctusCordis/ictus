@@ -1,4 +1,4 @@
-<!doctype html><html lang="hr" data-build="0330e54d1a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ICTUS CORDIS</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ICTUS CORDIS"><meta name="theme-color" content="#0f0d10"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>#mostkey{position:fixed;inset:0;z-index:2147483000;background:#0f0d10;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,-apple-system,system-ui,sans-serif}
+<!doctype html><html lang="hr" data-build="bdb94e1bca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ICTUS CORDIS</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ICTUS CORDIS"><meta name="theme-color" content="#0f0d10"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>#mostkey{position:fixed;inset:0;z-index:2147483000;background:#0f0d10;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,-apple-system,system-ui,sans-serif}
 #mostkey .mk{width:100%;max-width:360px;color:#f4eef0;text-align:center}
 #mostkey .mkh{font-weight:900;letter-spacing:.14em;font-size:20px;margin-bottom:10px;background:linear-gradient(90deg,#ff6a55,#c51f3c);-webkit-background-clip:text;background-clip:text;color:transparent}
 #mostkey p{color:#b9adb2;font-size:14px;line-height:1.45}
@@ -1909,6 +1909,37 @@ input.kgqh{display:none!important}
 .kgqsr input{width:3.6ch}.kgqsr b{color:var(--muted);font-weight:700}
 .kgq input::placeholder{color:var(--muted);font-weight:500;font-size:.8rem}
 .kgqt{height:34px;min-width:38px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:700 .78rem var(--f-num);cursor:pointer;margin-top:4px}
+
+/* ===== v296 fokus: detalji termina na sredini ===== */
+.dsplit.focus{grid-template-columns:minmax(0,1fr)!important}
+.dsplit.focus>.dleft{display:none!important}
+.dsplit.focus>.dpane{position:static!important;max-height:none!important;overflow:visible!important;width:min(820px,100%);margin:0 auto;padding:18px 22px}
+.dfbar{display:flex;margin:0 0 6px}
+
+/* ===== v296 pojednostavljen profil ===== */
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.pmore{min-width:44px;font-weight:800;letter-spacing:1px}
+.pmenu{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:-2px 0 12px}
+.pv2{padding:18px 18px 14px;display:block!important}
+.pbar>.row{margin-left:auto}
+.pvtop{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.pv2 .cname{font-size:1.8rem;margin:0;line-height:1.1}
+.pvsub{font-size:.86rem;color:#3a3a3a;margin-top:4px}.pvsub b{color:#111}
+:root[data-theme="dark"] .pvsub{color:rgba(255,255,255,.7)}:root[data-theme="dark"] .pvsub b{color:#fff}
+.pvst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.pvst>div{background:rgba(255,255,255,.55);border-radius:14px;padding:9px 11px;min-width:0}
+:root[data-theme="dark"] .pvst>div{background:rgba(255,255,255,.07)}
+.pvst b{display:block;font-size:1.15rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pvst b i{font-style:normal;font-size:.72rem;font-weight:600;opacity:.6}
+.pvst span{display:block;font-size:.72rem;opacity:.65;margin-top:1px}
+.pvst .due b{color:var(--accent)}.pvst .ok b{color:#2f9e44}:root[data-theme="dark"] .pvst .ok b{color:#69db7c}
+.pvimp{display:grid;gap:8px}
+.pvimp>div{background:var(--surface);border-radius:14px;padding:10px 14px;border-left:3px solid var(--accent)}
+.pvimp span{font-size:.75rem;font-weight:700;opacity:.7}.pvimp p{margin:2px 0 0;font-size:.92rem;white-space:pre-line}
+.pvinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line,rgba(127,127,127,.15));border-radius:14px;overflow:hidden}
+.pvinfo>div{background:var(--surface);padding:10px 14px;min-width:0}
+.pvinfo span{display:block;font-size:.72rem;opacity:.6;font-weight:600}.pvinfo b{font-size:.92rem;font-weight:600;word-break:break-word}
+.pvinfo a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,127,127,.4)}
+.pvx{margin-top:14px}.pvx .pxtra{margin-top:6px}
 </style>
 
 <div class="wrap">
@@ -2184,7 +2215,7 @@ function weekTr(cl,date){const di=(date.getUTCDay()+6)%7;const mon=new Date(date
 
 /* ---------- views ---------- */
 function todayKey(){if(!D)return null;let k=dkey(today());if(!D.byKey[k]){const keys=D.rows.map(x=>dkey(x.date));k=keys.find(x=>x>=k)||keys[keys.length-1]}return k}
-function setTab(t){if(t==="more"){openMore();return}if(t==="danas"&&D&&!S.live){const k=todayKey();if(k)S.day=k;S.plan=null;S.dpane=false;S.dslot=null;S.dsel=null}if(S.psheet){S.psheet=false;S.client=null}if(t!==S.tab&&!SB_GOING){NAVH.push(S.tab);if(NAVH.length>20)NAVH.shift()}S.fromTab=null;if(t!==S.tab)S.momOpen=false;S.tab=t;S.client=null;S.adding=null;S.slot=null;S.edit=null;S.pe=null;S.pedit=false;S.rep=false;S.remind=false;try{localStorage.setItem("td_tab",t)}catch(e){}
+function setTab(t){S.dfocus=false;if(t==="more"){openMore();return}if(t==="danas"&&D&&!S.live){const k=todayKey();if(k)S.day=k;S.plan=null;S.dpane=false;S.dslot=null;S.dsel=null}if(S.psheet){S.psheet=false;S.client=null}if(t!==S.tab&&!SB_GOING){NAVH.push(S.tab);if(NAVH.length>20)NAVH.shift()}S.fromTab=null;if(t!==S.tab)S.momOpen=false;S.tab=t;S.client=null;S.adding=null;S.slot=null;S.edit=null;S.pe=null;S.pedit=false;S.rep=false;S.remind=false;try{localStorage.setItem("td_tab",t)}catch(e){}
   tabSync();render()}
 const MOB=()=>matchMedia("(max-width:640px)").matches;
 function tabSync(){const more=MOB()&&["prijedlozi","vjezbe"].includes(S.tab);document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===S.tab&&!(more&&b.classList.contains("tdesk"))||(more&&b.dataset.tab==="more")))}
@@ -2235,6 +2266,7 @@ document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.metaKey||e.ctrl
   if(k==="/"||k==="f"){e.preventDefault();openSearch();return}
   if(k==="m"&&sideNav()){e.preventDefault();setNav(!NAV_OPEN);return}
   if(k==="n"){e.preventDefault();openAddToday();return}
+  if(k==="Escape"&&S.dfocus){e.preventDefault();S.dfocus=false;S.dpane=false;S.dslot=null;render();return}
   if(k==="Escape"&&(S.slot||S.mv||S.plan||S.adding||S.rep||S.pedit||S.newcl)){e.preventDefault();S.slot=null;S.mv=null;S.plan=null;S.adding=null;S.rep=false;S.pedit=false;S.newcl=null;render()}});
 if($("#fab"))$("#fab").onclick=()=>{haptic();if(!D)return;const k=dkey(today());setTab("danas");if(D.byKey[k])S.day=k;S.remind=false;S.plan=null;S.edit=null;S.live=null;S.adding={col:null,pick:null,time:""};render();setTimeout(()=>{const p=$("#addcl")||$("#main .panel");if(p)p.scrollIntoView({block:"center",behavior:"smooth"})},60)};
 
@@ -2874,7 +2906,7 @@ function vDanas(){
   if(cxl.length)h+=`<section class="slot donesec"><h3 class="slh"><span class="chip due">✕ Otkazano · ${cxl.length}</span></h3><div class="list">${cxl.map(c=>{const st=cxGet(S.day,c.col);return `<div class="li"><span class="n">${esc(titleCase(c.name))}</span>${st?`<button class="btn ghost sm" data-act="cxundo" data-col="${c.col}" type="button">↺ Vrati trening</button>`:`<span class="status">otkazano</span>`}</div>`}).join("")}</div></section>`;
   if(done.length)h+=`<section class="slot donesec"><h3 class="slh"><span class="chip pl">✓ Odrađeno · ${done.length}</span></h3><div class="grid">`+done.map(card).join("")+`</div></section>`;
   if(WS&&SEL&&!PANE){const left=h.slice(_cut);h=h.slice(0,_cut)+`<div class="dsplit solo"><div class="dleft">${left}</div></div>`}
-  else if(WS&&SEL){const left=h.slice(_cut);h=h.slice(0,_cut)+`<div class="dsplit"><div class="dleft">${left}</div><aside class="dpane${SLOT?" multi":""}" aria-label="Detalji treninga">${edPane?vEdit():SLOT?SLOT.map(x=>`<section class="dpblk">${dPane(x,dayRow,groups)}</section>`).join(""):dPane(SEL,dayRow,groups)}</aside></div>`}
+  else if(WS&&SEL){const left=h.slice(_cut);h=(S.dfocus?"":h.slice(0,_cut))+`<div class="dsplit${S.dfocus?" focus":""}"><div class="dleft">${left}</div><aside class="dpane${SLOT?" multi":""}" aria-label="Detalji treninga">${S.dfocus?`<div class="dfbar"><button class="btn" data-act="dfx" type="button">‹ Svi treninzi</button></div>`:""}${edPane?vEdit():SLOT?SLOT.map(x=>`<section class="dpblk">${dPane(x,dayRow,groups)}</section>`).join(""):dPane(SEL,dayRow,groups)}</aside></div>`}
   return h.replace("\u0001H\u0001",HERO).replace("\u0001X\u0001",dxWrap(XP));
 }
 /* Danas: obavijesti (obrt, trenuci, provjere, odsutni) u jednoj traci koja se otvara */
@@ -3055,41 +3087,49 @@ async function doNewClient(){
 }
 function vKlijent(){
   const cl=D.clients.find(c=>c.col==S.client);if(!cl)return "";
-  const u=unpaid(cl);const p=cl.prof,k=cl.kont;const past=cl.tr.filter(x=>x.date<=today());
-  let h=`<div class="row" style="justify-content:space-between"><button class="btn ghost back" data-act="back" type="button">‹ Svi klijenti</button><span class="row"><button class="btn" data-act="yr" type="button" aria-pressed="${!!S.yr}">🎉 ${yrOf()}.</button><button class="btn portb" data-col="${cl.col}" type="button" title="Osobna stranica za klijenta">🔗 Stranica</button><button class="btn" data-act="rep" type="button">Izvještaj</button><button class="btn" data-act="pedit" type="button">Uredi profil</button></span></div>`;
+  const u=unpaid(cl);const p=cl.prof,k=cl.kont;const t=today();
+  const mo=cl.tr.filter(x=>x.date<=t&&x.date.getUTCMonth()===t.getUTCMonth()&&x.date.getUTCFullYear()===t.getUTCFullYear()).length;
+  const lastT=cl.tr.filter(x=>x.date<=t).slice(-1)[0],nextT=cl.tr.find(x=>x.date>t||(dkey(x.date)===dkey(t)&&!(lastT&&x===lastT)))||null;
+  const dd=lastT?Math.round((t-lastT.date)/864e5):null;
+  const dn=d=>(DSHORT[(d.getUTCDay()+6)%7]||"")+" "+dm(d);
+  /* gornja traka: natrag · uredi · ⋯ */
+  let h=`<div class="pbar"><button class="btn ghost back" data-act="back" type="button">‹ Klijenti</button><span class="row"><button class="btn" data-act="pedit" type="button" aria-pressed="${!!S.pedit}">Uredi profil</button><button class="btn pmore" data-act="pmore" type="button" aria-expanded="${!!S.pmore}" aria-label="Više">⋯</button></span></div>`;
+  if(S.pmore)h+=`<div class="pmenu"><button class="btn portb" data-col="${cl.col}" type="button">🔗 Stranica za klijenta</button><button class="btn" data-act="rep" type="button" aria-pressed="${!!S.rep}">📊 Izvještaj</button><button class="btn" data-act="yr" type="button" aria-pressed="${!!S.yr}">🎉 ${yrOf()}.</button></div>`;
   if(S.yr)h+=vYear(cl);
   if(S.rep)h+=vReport(cl);
   if(S.pedit)h+=vPEdit(cl);
   if(S.edit)h+=vEdit();
-  h+=`
-  ${(()=>{const t=today();const mo=cl.tr.filter(x=>x.date<=t&&x.date.getUTCMonth()===t.getUTCMonth()&&x.date.getUTCFullYear()===t.getUTCFullYear()).length;
-    const w4=cl.tr.filter(x=>x.date<=t&&x.date>new Date(t.getTime()-28*864e5)).length;
-    const lastT=cl.tr.filter(x=>x.date<t).slice(-1)[0],nextT=cl.tr.find(x=>x.date>=t)||null;
-    return `<div class="phead chero" style="--h:${avHue(cl.name)}">${avatar(cl).replace('class="av"','class="av av-xl"')}<div style="min-width:0"><h2 class="cname" style="font-size:2rem">${esc(titleCase(cl.name))}</h2>
-      <div class="chmeta">${lastT?`<span>Zadnji: <b>${DSHORT[(lastT.date.getUTCDay()+6)%7]||""} ${dm(lastT.date)}</b></span>`:""}${nextT?`<span>${dkey(nextT.date)===dkey(t)?"Danas":"Sljedeći"}: <b>${DSHORT[(nextT.date.getUTCDay()+6)%7]||""} ${dm(nextT.date)}${timeOf(nextT.t)?" · "+timeOf(nextT.t):""}</b></span>`:`<span>Sljedeći: <b>nije zakazan</b></span>`}<span>Ovaj mjesec: <b>${mo}</b>${cl.prof.tjedno?` · plan <b>${esc(cl.prof.tjedno)}× tj.</b>`:` · <b>${(w4/4).toFixed(1).replace(".",",")}× tj.</b>`}</span></div></div></div>
-    ${(()=>{const gs=guideFor(cl);return gs.length?`<div class="chips gchips">${gs.map(id=>{const G=GUIDES.find(x=>x.id===id);return `<button class="chip gchip" data-act="guide" data-g="${id}" type="button">${ic("book")} ${esc(G.t)}</button>`}).join("")}</div>`:""})()}
-    <div class="tiles">${(()=>{const lt=cl.tr.filter(x=>x.date<=t).slice(-1)[0];const dd=lt?Math.round((t-lt.date)/864e5):null;
-      return `<div class="tile${dd!=null&&dd>=10?" due":""}"><span class="tv">${dd==null?"–":dd===0?"danas":dd===1?"jučer":dd+" d"}</span><span class="tk">${dd==null?"još bez treninga":`zadnji trening · ${dm(lt.date)}`}</span></div>`})()}
-    ${(()=>{let sr=null;try{sr=kgSeries(cl).find(x=>x.pts.length>=2)}catch(e){}if(!sr)return `<div class="tile"><span class="tv" data-count="${mo}">${mo}</span><span class="tk">treninga ovaj mjesec</span></div>`;
-      const a=sr.pts[0].kg,b=sr.pts[sr.pts.length-1].kg,d=Math.round((b-a)*10)/10;
-      return `<div class="tile${d>0?" ok":""}"><span class="tv">${d>0?"+"+fmtKg(d):fmtKg(b)} kg</span><span class="tk">${esc(titleCase(sr.k))} · ${d!==0?`${fmtKg(a)} → ${fmtKg(b)} kg`:"zadnja kilaža"}</span></div>`})()}
-    <div class="tile ${u&&u.eur>0?"due":"ok"}"><span class="tv mz" ${u&&u.eur>0&&MONEY_ON?`data-count="${u.eur}" data-suf=" €"`:""}>${u?(u.eur>0?u.eur+" €":"✓"):"–"}</span><span class="tk">${u?(u.eur>0?`duguje · ${u.n} tr.`:"sve plaćeno"):"bez naplate"}</span>${u&&u.eur>0?`<button class="lockb tlock" data-act="moneytog" type="button" aria-label="${MONEY_ON?"Sakrij iznos":"Prikaži iznos"}">${MONEY_ON?ic("eyeoff"):ic("eye")}</button>`:""}</div></div>`})()}
-  ${ptabs(cl)}
-  ${(S.ptab||"pregled")==="pregled"?`<dl class="kv">
-  ${p.cilj?`<dt>Cilj</dt><dd>${esc(p.cilj)}</dd>`:""}
-  ${p.ozljede?`<dt>Ozljede</dt><dd>${esc(p.ozljede)}</dd>`:""}
-  ${p.izbj?`<dt>Prilagodbe</dt><dd>${esc(p.izbj)}</dd>`:""}
-  ${p.nap?`<dt>Napomena</dt><dd>${esc(p.nap)}</dd>`:""}
-  ${billable(cl)?`<dt>Cijena</dt><dd><span class="mz">${p.cijena||15} €</span> / trening</dd>`:""}${p.tjedno?`<dt>Tjedno</dt><dd>${esc(p.tjedno)}× tjedno</dd>`:""}
-  <dt>Mail</dt><dd>${k.mail?esc(String(k.mail).replace(/\n/g,", ")):"<span class='status'>nije upisan</span>"}</dd>
-  <dt>Telefon</dt><dd>${k.tel?esc(String(k.tel).replace(/\n/g,", ")):"<span class='status'>nije upisan</span>"}</dd>
-  <dt>Termin</dt><dd>${k.termin?esc(k.termin):"<span class='status'>nije upisan</span>"}</dd>
-  ${u&&u.lastPL?`<dt>Zadnji PL</dt><dd>${dm(u.lastPL)}</dd>`:""}
-  </dl>`:""}`;
+  /* glava: ime + 3 broja */
+  const due=u&&u.eur>0;
+  h+=`<div class="phead chero pv2" style="--h:${avHue(cl.name)}"><div class="pvtop">${avatar(cl).replace('class="av"','class="av av-xl"')}<div style="min-width:0"><h2 class="cname">${esc(titleCase(cl.name))}</h2>
+    <div class="pvsub">${nextT?`${dkey(nextT.date)===dkey(t)?"Danas":"Sljedeći"} <b>${dn(nextT.date)}${timeOf(nextT.t)?" · "+timeOf(nextT.t):""}</b>`:`Sljedeći trening <b>nije zakazan</b>`}</div></div></div>
+    <div class="pvst"><div${dd!=null&&dd>=10?' class="due"':""}><b>${dd==null?"–":dd===0?"danas":dd===1?"jučer":dd+" d"}</b><span>zadnji trening</span></div>
+    <div><b>${mo}${p.tjedno?`<i> · ${esc(p.tjedno)}×/tj</i>`:""}</b><span>ovaj mjesec</span></div>
+    <div class="${due?"due":"ok"}"><b class="mz">${u?(due?u.eur+" €":"✓"):"–"}</b><span>${u?(due?`duguje · ${u.n} tr.`:"plaćeno"):"bez naplate"}</span></div></div></div>`;
+  {const gs=guideFor(cl);if(gs.length)h+=`<div class="chips gchips">${gs.map(id=>{const G=GUIDES.find(x=>x.id===id);return `<button class="chip gchip" data-act="guide" data-g="${id}" type="button">${ic("book")} ${esc(G.t)}</button>`}).join("")}</div>`}
+  h+=ptabs(cl);
   const pt=S.ptab||"pregled";
-  if(pt==="pregled"){if(cl.prij)h+=`<div class="sec"><h3>Prijedlozi ovaj tjedan</h3>${vPCard(cl,true)}</div>`;h+=vProfExtra(cl)+(modOn("ravnoteza")?vBalance(cl):"")}
+  if(pt==="pregled"){
+    /* 1. ovaj tjedan */
+    if(cl.prij)h+=`<div class="sec"><h3>Ovaj tjedan</h3>${vPCard(cl,true)}</div>`;
+    /* 2. važno za trening */
+    const imp=[["🎯 Cilj",p.cilj],["🩹 Ozljede",p.ozljede],["⚠️ Prilagodbe",p.izbj],["📝 Napomena",p.nap]].filter(x=>x[1]);
+    if(imp.length)h+=`<div class="sec"><h3>Važno</h3><div class="pvimp">${imp.map(([l,v])=>`<div><span>${l}</span><p>${esc(v)}</p></div>`).join("")}</div></div>`;
+    /* 3. kontakt i dogovor */
+    const tel=String(k.tel||"").split(/\n/).map(x=>x.trim()).filter(Boolean),mail=String(k.mail||"").split(/\n|,/).map(x=>x.trim()).filter(Boolean);
+    const lnk=x=>/^https?:/.test(x)?`<a href="${esc(x)}" target="_blank" rel="noopener">WhatsApp grupa</a>`:`<a href="tel:${esc(x.replace(/[^\d+]/g,""))}">${esc(x)}</a>`;
+    h+=`<div class="sec"><h3>Dogovor i kontakt</h3><div class="pvinfo">
+      <div><span>Termin</span><b>${k.termin?esc(k.termin):"—"}</b></div>
+      ${billable(cl)?`<div><span>Cijena</span><b class="mz">${p.cijena||15} € / trening</b></div>`:""}
+      ${u&&u.lastPL?`<div><span>Zadnji PL</span><b>${dm(u.lastPL)}</b></div>`:""}
+      <div><span>Telefon</span><b>${tel.length?tel.map(lnk).join(", "):"—"}</b></div>
+      <div><span>Mail</span><b>${mail.length?mail.map(m=>`<a href="mailto:${esc(m)}">${esc(m)}</a>`).join(", "):"—"}</b></div>
+    </div></div>`;
+    /* 4. ostalo – sklopljeno */
+    const bal=modOn("ravnoteza")?vBalance(cl):"";
+    h+=`<details class="acc pvx" data-keep="pvx"${S.dopen&&S.dopen.pvx?" open":""}><summary><span class="acct">Rođendan, upitnik${bal?", ravnoteža":""}</span></summary>${vProfExtra(cl)}${bal}</details>`;
+  }
   else if(pt==="kilaze"){if(modOn("max")){h+=vMax(cl);useHit("max")}h+=vRecords(cl)+vProgress(cl)}
-
   else if(pt==="nalazi")h+=vNalazi(cl);
   else if(pt==="povijest")h+=vHistory(cl);
   return h;
@@ -4851,7 +4891,7 @@ function scheduleSerije(ms){clearTimeout(SER_T);SER_T=setTimeout(rebuildSerije,m
 
 /* ===================== v220: moduli · korištenje · stanje aplikacije · što je novo · provjere ===================== */
 const APP_VER="295";
-const CHANGES=[{v:"295",d:"9.12.2026.",items:["Brži unos kilaža na treningu: jedno polje za kilograme (bez pisanja „kg“) i drugo za serije × ponavljanja. U tablicu ide kao i dosad, npr. 58kg 4x10. Za posebne zapise (5x30 sec, guma, razina) dodirni Aa."]},{v:"294",d:"8.12.2026.",items:["Tjedan → Po danima: klijenti u istom terminu su u jednom bloku (jedan ispod drugoga), dani su širi i pregledniji.","Premještanje treninga je trenutno: povučeš i ispustiš – bez potvrde, bez „Poništi“ i bez skakanja na vrh."]},{v:"293",d:"8.12.2026.",items:["Podsjetnici za grupe: „Otvori grupu“ sad i kopira poruku – u grupi je samo zalijepiš."]},{v:"292",d:"8.12.2026.",items:["Podsjetnici vraćeni kako su bili (bez zakazivanja)."]},{v:"290",d:"7.12.2026.",items:["Na treningu se gumbi ⇄ i crtež više ne preklapaju s nazivom vježbe – stoje ispod polja."]},{v:"288",d:"5.12.2026.",items:["Jednoručno veslanje na sajli: J. VES 90 (sajla u visini ramena), J. VES 60 (sajla nisko) i J. VES 180 (sajla visoko, kao lat povlačenje jednom rukom) imaju svoje crteže.","Kontra kosi benč (KKB) ima svoj crtež – klupa je kosa, glava niže od nogu."]},{v:"285",d:"5.12.2026.",items:["⇄ Zamjena vježbe na treningu: gumb uz naziv vježbe ponudi zamjene iz iste kategorije – bez ponavljanja u tjednu, po spolu i ozljedama klijenta, jedan pull i jedan push po treningu. Upiše se u raspored i prijedloge kad spremiš.","🔗 Osobna stranica klijenta (Klijenti → klijent → Stranica): tajni link na kojem klijent vidi svoje treninge s animacijama vježbi, napredak, rekorde i koliko je treninga od zadnjeg plaćanja. Ne može ništa mijenjati; link možeš promijeniti ili isključiti."]},{v:"284",d:"5.12.2026.",items:["Donja traka vraćena na izgled od prije."]},{v:"281",d:"5.12.2026.",items:["🧍 Uz svaku vježbu je mala sličica kako vježba izgleda – dodirni je i otvori se animacija izvedbe s 3 kratke upute.","Crteže možeš isključiti u izborniku Više → Crteži vježbi."]},{v:"280",d:"4.12.2026.",items:["↶ Poništi zadnju izmjenu: nakon svakog spremanja dolje se na 12 s pojavi gumb, a 15 min je dostupno i u izborniku Više. Poništava samo ako nitko u međuvremenu nije mijenjao istu ćeliju.","Zaključavanje: traži Face ID/PIN tek kad si izvan aplikacije dulje od 5 min.","Samostalna aplikacija radi i bez interneta (otvara se odmah iz spremljene kopije)."]},{v:"278",d:"4.12.2026.",items:["Aplikacija na početnom zaslonu (iPhone i iPad) radi sama, preko tvog Google mosta – bez Claudea; brže učitavanje i spremanje.","Danas: kompaktnije kartice, 🏋️ za Na treningu desno uz zadnje ime u terminu, vrijeme termina u tijeku jasno označeno.","Na treningu: imena klijenata ostaju gore dok listaš vježbe; bez štoperice.","Kilaže: vježbe s napomenom u zagradi (BEZBOLNA DUBINA, SA STEPERA) prepoznaju se kao ista vježba – „zadnji put” i progresija su točni.","Dodaj trening / Složi dan: kad su svi prijedlozi tjedna iskorišteni, složi se novi trening bez ponavljanja vježbi iz tog tjedna.","Naplata: oko 👁 otvara iznose Face ID-om ili PIN-om; otključano ostaje 15 min.","iPad: dodir izvan bočnog izbornika ga zatvara; čuvar zaslona ne prikazuje odrađene i dodir za buđenje ništa ne pokreće.","Srce u zaglavlju nježno kuca."]},{v:"226",d:"28.11.2026.",items:["Danas: sljedeći trening je odmah na vrhu, a obveze obrta, trenuci, provjere i odsutni su u jednoj traci „Za danas” koju otvoriš kad trebaš.","Tjedan: nova Provjera tjedna – upozori na dva knee treninga zaredom, tjedan bez mrtvog, ponovljene vježbe, most kod muških, facepull uz veslanje i biceps + triceps kod žena.","Tjedan: Slobodni termini – tvoji uobičajeni termini koji su ovaj tjedan prazni, s gotovom porukom za WhatsApp.","Obveze obrta: za obrt uz radni odnos nema više mjesečnih doprinosa (umjesto toga podsjetnik na rješenje Porezne), a podsjetnik za PO-SD više ne nestaje u siječnju.","Raspored ispravno računa godinu i nakon Nove godine (može se i upisati, npr. PONEDJELJAK 4.1.2027.).","Brže otvaranje: kraći uvod, a u Novom stilu fontovi se više ne skidaju s interneta."]},{v:"225",d:"22.11.2026.",items:["Nakon mjesec dana aplikacija sama predloži da isključiš dijelove koje ne koristiš (možeš ih zadržati ili odabrati koje).","Parovi (Vargovići): kilaže se sad računaju za oba člana – Stjepan i Nikolina imaju svoje grafove, rekorde i retke u SERIJAMA.","Povijest izmjena bilježi i ono što se promijeni izravno u tablici ili preko Claudea (noćna usporedba u 22:47).","Na iPhoneu se natpis više ne preklapa s gumbima."]},{v:"223",d:"22.11.2026.",items:["Parovi (Vargovići): kilaže se sad računaju za oba člana – Stjepan i Nikolina imaju svoje grafove, rekorde i retke u SERIJAMA.","Povijest izmjena bilježi i ono što se promijeni izravno u tablici ili preko Claudea (noćna usporedba u 22:47).","Na iPhoneu se natpis više ne preklapa s gumbima (na malim ekranima izgled se mijenja u Više)."]},{v:"220",d:"22.11.2026.",items:["Povijest izmjena: svaki upis iz aplikacije se bilježi i može se vratiti (Alati → Povijest izmjena).","Dok upisuješ kilaže, vidiš što je prepoznato i upozorenje ako nešto neće ući u napredak.","Kilaže se same zapisuju i u list SERIJE u tablici.","Brži prikaz Klijenata i profila.","Moduli: isključi dijelove aplikacije koje ne koristiš (Alati → Postavke i moduli).","Stanje aplikacije: veza, sinkronizacija i greške na jednom mjestu.","Noćna provjera tablice: Claude svaku večer traži greške i ostavlja popis „Za provjeriti” na Danasu."]}];
+const CHANGES=[{v:"296",d:"10.12.2026.",items:["Dodir na sat treninga (iPad) otvara sve o tom treningu na sredini ekrana, bez popisa lijevo. Natrag: „‹ Svi treninzi“.","Pojednostavljen profil klijenta: ime i tri broja gore, pa Ovaj tjedan, Važno, Dogovor i kontakt; Stranica, Izvještaj i godina su pod ⋯."]},{v:"295",d:"9.12.2026.",items:["Brži unos kilaža na treningu: jedno polje za kilograme (bez pisanja „kg“) i drugo za serije × ponavljanja. U tablicu ide kao i dosad, npr. 58kg 4x10. Za posebne zapise (5x30 sec, guma, razina) dodirni Aa."]},{v:"294",d:"8.12.2026.",items:["Tjedan → Po danima: klijenti u istom terminu su u jednom bloku (jedan ispod drugoga), dani su širi i pregledniji.","Premještanje treninga je trenutno: povučeš i ispustiš – bez potvrde, bez „Poništi“ i bez skakanja na vrh."]},{v:"293",d:"8.12.2026.",items:["Podsjetnici za grupe: „Otvori grupu“ sad i kopira poruku – u grupi je samo zalijepiš."]},{v:"292",d:"8.12.2026.",items:["Podsjetnici vraćeni kako su bili (bez zakazivanja)."]},{v:"290",d:"7.12.2026.",items:["Na treningu se gumbi ⇄ i crtež više ne preklapaju s nazivom vježbe – stoje ispod polja."]},{v:"288",d:"5.12.2026.",items:["Jednoručno veslanje na sajli: J. VES 90 (sajla u visini ramena), J. VES 60 (sajla nisko) i J. VES 180 (sajla visoko, kao lat povlačenje jednom rukom) imaju svoje crteže.","Kontra kosi benč (KKB) ima svoj crtež – klupa je kosa, glava niže od nogu."]},{v:"285",d:"5.12.2026.",items:["⇄ Zamjena vježbe na treningu: gumb uz naziv vježbe ponudi zamjene iz iste kategorije – bez ponavljanja u tjednu, po spolu i ozljedama klijenta, jedan pull i jedan push po treningu. Upiše se u raspored i prijedloge kad spremiš.","🔗 Osobna stranica klijenta (Klijenti → klijent → Stranica): tajni link na kojem klijent vidi svoje treninge s animacijama vježbi, napredak, rekorde i koliko je treninga od zadnjeg plaćanja. Ne može ništa mijenjati; link možeš promijeniti ili isključiti."]},{v:"284",d:"5.12.2026.",items:["Donja traka vraćena na izgled od prije."]},{v:"281",d:"5.12.2026.",items:["🧍 Uz svaku vježbu je mala sličica kako vježba izgleda – dodirni je i otvori se animacija izvedbe s 3 kratke upute.","Crteže možeš isključiti u izborniku Više → Crteži vježbi."]},{v:"280",d:"4.12.2026.",items:["↶ Poništi zadnju izmjenu: nakon svakog spremanja dolje se na 12 s pojavi gumb, a 15 min je dostupno i u izborniku Više. Poništava samo ako nitko u međuvremenu nije mijenjao istu ćeliju.","Zaključavanje: traži Face ID/PIN tek kad si izvan aplikacije dulje od 5 min.","Samostalna aplikacija radi i bez interneta (otvara se odmah iz spremljene kopije)."]},{v:"278",d:"4.12.2026.",items:["Aplikacija na početnom zaslonu (iPhone i iPad) radi sama, preko tvog Google mosta – bez Claudea; brže učitavanje i spremanje.","Danas: kompaktnije kartice, 🏋️ za Na treningu desno uz zadnje ime u terminu, vrijeme termina u tijeku jasno označeno.","Na treningu: imena klijenata ostaju gore dok listaš vježbe; bez štoperice.","Kilaže: vježbe s napomenom u zagradi (BEZBOLNA DUBINA, SA STEPERA) prepoznaju se kao ista vježba – „zadnji put” i progresija su točni.","Dodaj trening / Složi dan: kad su svi prijedlozi tjedna iskorišteni, složi se novi trening bez ponavljanja vježbi iz tog tjedna.","Naplata: oko 👁 otvara iznose Face ID-om ili PIN-om; otključano ostaje 15 min.","iPad: dodir izvan bočnog izbornika ga zatvara; čuvar zaslona ne prikazuje odrađene i dodir za buđenje ništa ne pokreće.","Srce u zaglavlju nježno kuca."]},{v:"226",d:"28.11.2026.",items:["Danas: sljedeći trening je odmah na vrhu, a obveze obrta, trenuci, provjere i odsutni su u jednoj traci „Za danas” koju otvoriš kad trebaš.","Tjedan: nova Provjera tjedna – upozori na dva knee treninga zaredom, tjedan bez mrtvog, ponovljene vježbe, most kod muških, facepull uz veslanje i biceps + triceps kod žena.","Tjedan: Slobodni termini – tvoji uobičajeni termini koji su ovaj tjedan prazni, s gotovom porukom za WhatsApp.","Obveze obrta: za obrt uz radni odnos nema više mjesečnih doprinosa (umjesto toga podsjetnik na rješenje Porezne), a podsjetnik za PO-SD više ne nestaje u siječnju.","Raspored ispravno računa godinu i nakon Nove godine (može se i upisati, npr. PONEDJELJAK 4.1.2027.).","Brže otvaranje: kraći uvod, a u Novom stilu fontovi se više ne skidaju s interneta."]},{v:"225",d:"22.11.2026.",items:["Nakon mjesec dana aplikacija sama predloži da isključiš dijelove koje ne koristiš (možeš ih zadržati ili odabrati koje).","Parovi (Vargovići): kilaže se sad računaju za oba člana – Stjepan i Nikolina imaju svoje grafove, rekorde i retke u SERIJAMA.","Povijest izmjena bilježi i ono što se promijeni izravno u tablici ili preko Claudea (noćna usporedba u 22:47).","Na iPhoneu se natpis više ne preklapa s gumbima."]},{v:"223",d:"22.11.2026.",items:["Parovi (Vargovići): kilaže se sad računaju za oba člana – Stjepan i Nikolina imaju svoje grafove, rekorde i retke u SERIJAMA.","Povijest izmjena bilježi i ono što se promijeni izravno u tablici ili preko Claudea (noćna usporedba u 22:47).","Na iPhoneu se natpis više ne preklapa s gumbima (na malim ekranima izgled se mijenja u Više)."]},{v:"220",d:"22.11.2026.",items:["Povijest izmjena: svaki upis iz aplikacije se bilježi i može se vratiti (Alati → Povijest izmjena).","Dok upisuješ kilaže, vidiš što je prepoznato i upozorenje ako nešto neće ući u napredak.","Kilaže se same zapisuju i u list SERIJE u tablici.","Brži prikaz Klijenata i profila.","Moduli: isključi dijelove aplikacije koje ne koristiš (Alati → Postavke i moduli).","Stanje aplikacije: veza, sinkronizacija i greške na jednom mjestu.","Noćna provjera tablice: Claude svaku večer traži greške i ostavlja popis „Za provjeriti” na Danasu."]}];
 const MODS=[["trenuci","Važni trenuci","Rođendani, jubileji, rekordi i gotove poruke na Danasu."],["porezi","Obveze obrta","Doprinosi, porez, PO-SD i podsjetnik na Danasu."],["posao","Pregled posla","Zarada po mjesecima i trend klijenata u Naplati."],["max","Procijenjeni max i ciljevi","U kartici Kilaže kod klijenta."],["ravnoteza","Ravnoteža vježbi","Volumen po mišićnim skupinama u profilu."],["grupni","Grupni trening","Timer i generator u Vježbama."],["pitaj","Pitaj Claudea","Gumb ✨ u zaglavlju i u Alatima."],["provjere","Noćna provjera","Popis „Za provjeriti” na Danasu."],["cuvar","Čuvar zaslona sam od sebe","Nakon 5 minuta neaktivnosti (ručno uvijek radi)."]];
 function modOn(k){return !String(SETS.moduli_off||"").split(",").includes(k)}
 /* korištenje: po uređaju, po danu */
@@ -5060,7 +5100,7 @@ function bind(){
       const dr=D.byKey[S.day];const cols=D.clients.filter(cl=>isTraining(D.cell(dr.r,cl.col))).map(cl=>cl.col);let n=0;
       for(const c of cols){try{await doCancel(c,true);n++}catch(e){}}
       await load(true);toast(`Otkazano treninga: ${n}`)};
-    if(a==="dsel"){const go=async()=>{const c=+el.dataset.col;const close=S.dpane&&S.dsel===c&&!S.edit&&!S.dslot;if(S.edit){if(liveDirty()&&!(await doEditSave()))return;S.edit=null}S.dslot=null;S.dsel=c;S.cx=null;S.dpane=!close;keepY(()=>{},true);const pn=document.querySelector(".dpane");if(pn)pn.scrollTop=0};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}
+    if(a==="dsel"){const go=async()=>{S.dfocus=false;const c=+el.dataset.col;const close=S.dpane&&S.dsel===c&&!S.edit&&!S.dslot;if(S.edit){if(liveDirty()&&!(await doEditSave()))return;S.edit=null}S.dslot=null;S.dsel=c;S.cx=null;S.dpane=!close;keepY(()=>{},true);const pn=document.querySelector(".dpane");if(pn)pn.scrollTop=0};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}
     if(a==="openbiz")el.onclick=()=>{S.dopen=Object.assign({},S.dopen||{},{biz:true});render();setTimeout(()=>{const d=document.querySelector('details[data-keep="biz"]');if(d)d.scrollIntoView({block:"start",behavior:"smooth"})},60)};
     if(a==="samekg")el.onclick=()=>{const i=$("#"+el.dataset.id);if(i){i.value=el.dataset.v;if(S.edit)(S.edit.pv=S.edit.pv||{})[i.id]=i.value;i.classList.remove("bump");void i.offsetWidth;i.classList.add("bump");el.classList.add("used");try{haptic()}catch(e){}}};
     if(a==="sameall")el.onclick=()=>{let n=0;document.querySelectorAll('[data-act="samekg"]').forEach(b=>{const i=$("#"+b.dataset.id);if(i&&!i.value.trim()){i.value=b.dataset.v;if(S.edit)(S.edit.pv=S.edit.pv||{})[i.id]=i.value;n++}});toast(n?`Prepisano ${n} kilaža — ispravi gdje treba pa spremi.`:"Nema praznih polja sa zadnjom kilažom.")};
@@ -5109,7 +5149,8 @@ function bind(){
     if(a==="vmic")el.onclick=()=>voiceMic();
     if(a==="prshare")el.onclick=()=>shareProgress(+el.dataset.col,el.dataset.k);
     if(a==="thset")el.onclick=()=>{TH_MODE=el.dataset.m;try{localStorage.setItem("td_theme",TH_MODE)}catch(e){}applyTheme();document.querySelectorAll('[data-act="thset"]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===TH_MODE))};
-    if(a==="slotx")el.onclick=async()=>{if(liveWide()&&document.querySelector(".dsplit")){const cs=el.dataset.cols.split(",").map(Number);if(S.edit){if(liveDirty()&&!(await doEditSave()))return;S.edit=null}const same=S.dpane&&(S.dslot?S.dslot.join()===cs.join():cs.length===1&&S.dsel===cs[0]);if(same){S.dpane=false;S.dslot=null}else{S.dpane=true;S.dslot=cs.length>1?cs:null;S.dsel=cs[0]}S.cx=null;try{haptic()}catch(e){}keepY(()=>{},true);const pn=document.querySelector(".dpane");if(pn)pn.scrollTop=0;return}S.xa=S.xa||{};const cs=el.dataset.cols.split(",").map(Number);const all=cs.every(c=>S.xa[c]);cs.forEach(c=>S.xa[c]=!all);haptic&&haptic();keepY(()=>{})};
+    if(a==="dfx")el.onclick=()=>{S.dfocus=false;S.dpane=false;S.dslot=null;haptic&&haptic();render()};
+    if(a==="slotx")el.onclick=async()=>{if(liveWide()&&document.querySelector(".dsplit")){const cs=el.dataset.cols.split(",").map(Number);if(S.edit){if(liveDirty()&&!(await doEditSave()))return;S.edit=null}const same=S.dpane&&(S.dslot?S.dslot.join()===cs.join():cs.length===1&&S.dsel===cs[0]);if(same){S.dpane=false;S.dslot=null;S.dfocus=false}else{S.dpane=true;S.dslot=cs.length>1?cs:null;S.dsel=cs[0];S.dfocus=true;try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}}S.cx=null;try{haptic()}catch(e){}keepY(()=>{},true);const pn=document.querySelector(".dpane");if(pn)pn.scrollTop=0;return}S.xa=S.xa||{};const cs=el.dataset.cols.split(",").map(Number);const all=cs.every(c=>S.xa[c]);cs.forEach(c=>S.xa[c]=!all);haptic&&haptic();keepY(()=>{})};
     if(a==="xc"||a==="xa")el.onclick=()=>{const k=a;S[k]=S[k]||{};const c=+el.dataset.col;S[k][c]=!S[k][c];keepY(()=>{})};
     if(a==="moneytog")el.onclick=e=>{e.preventDefault();e.stopPropagation();moneyToggle()};
     if(a==="applock")el.onclick=()=>lockToggle();
@@ -5166,6 +5207,7 @@ function bind(){
     if(a==="edask")el.onclick=()=>doEditAsk();
     if(a==="edapply")el.onclick=()=>applyAns();
     if(a==="addask")el.onclick=()=>doAddAsk();
+    if(a==="pmore")el.onclick=()=>{S.pmore=!S.pmore;keepY(()=>{})};
     if(a==="pedit")el.onclick=()=>{S.pedit=!S.pedit;S.edit=null;render()};
     if(a==="pcancel")el.onclick=()=>{S.pedit=false;render()};
     if(a==="psave")el.onclick=()=>doPSave(el);
