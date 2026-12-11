@@ -1,5 +1,5 @@
 /* ICTUS CORDIS – offline: aplikacija se otvara odmah iz spremljene kopije, a nova verzija se preuzme u pozadini. */
-const V='0e48ea8e47';
+const V='9f4adb0c70';
 const SHELL='ic-shell-v1',RT='ic-rt-v1';
 const FILES=['./','./index.html','./k.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
