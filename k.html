@@ -51,6 +51,24 @@ ol.ex{list-style:none;margin:0;padding:0}ol.ex li{display:flex;gap:8px;padding:5
 .hero .ss{border-left-color:rgba(255,255,255,.7)}.hero .sst{color:#fff}
 .hero .exb{background:none;padding:0}
 .tr .d{margin-bottom:10px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-overflow-scrolling:touch;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font:600 14px/1 inherit;cursor:pointer}.tabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+.muted{color:var(--muted)}.sm{font-size:13px}.up{color:#2f9e55}
+.btn2{margin-top:12px;border:0;border-radius:12px;padding:9px 13px;font:700 14px/1 inherit;background:rgba(255,255,255,.2);color:inherit;cursor:pointer}.card .btn2{background:var(--surface-2);color:var(--ink)}.hero .btn2,.wr .btn2{background:rgba(255,255,255,.2);color:#fff}
+.ft{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.ft:last-child{border:0}.ft .btn2{margin:0;padding:7px 10px;font-size:12.5px}.ft>span{flex:1;min-width:0}
+.goal>div{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.goal i,.bar i{display:block;height:10px;border-radius:9px;background:var(--surface-2);overflow:hidden}.goal i b,.bar i b{display:block;height:100%;border-radius:9px;background:var(--grad)}
+.bar{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;margin-top:10px;font-size:14px}.bar em{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
+.heat{display:grid;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.heat i,.hleg i{display:block;aspect-ratio:1;border-radius:5px;background:var(--surface-2)}.heat i.on,.hleg i.on{background:var(--accent)}.heat i.pl,.hleg i.pl{background:transparent;box-shadow:inset 0 0 0 2px var(--accent)}.heat i.fu{opacity:.35}.heat i.td{outline:2px solid var(--ink);outline-offset:1px}
+.hleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}.hleg span{display:flex;align-items:center;gap:5px}.hleg i{width:12px}
+.bdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.bdg div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}.bdg span{font-size:26px;display:block}.bdg small{display:block;font-size:11.5px;line-height:1.25;color:var(--muted);margin-top:4px}.bdg .off{opacity:.35;filter:grayscale(1)}
+.lnk{display:block;margin:10px auto 0;border:0;background:none;color:var(--accent);font:700 14px inherit;cursor:pointer}
+.rk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.rk:last-child{border:0}.rk .n{display:flex;align-items:center;gap:6px;min-width:0}.rk .n span{display:flex;flex-direction:column;min-width:0}.rk small{color:var(--muted);font-size:12.5px}.kgb{font-size:20px;font-weight:800;white-space:nowrap}
+.np .n{display:flex;align-items:center;gap:8px}.np .n b{flex:1}.nrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap}
+svg.bc{width:100%;height:auto;display:block;margin-top:8px}.bc .ln{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.bc .ar{fill:color-mix(in srgb,var(--accent) 14%,transparent)}.bc .dt{fill:var(--accent)}.bc text{fill:var(--muted);font-size:10px}
+details.mon summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}details.mon summary::-webkit-details-marker{display:none}details.mon[open] summary{margin-bottom:6px}
+.wr{background:var(--grad);color:#fff;border:0;box-shadow:0 14px 34px rgba(232,80,58,.28)}.wr .lbl{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}.wbig{font-size:76px;font-weight:800;line-height:1}.wsub{font-weight:700;opacity:.9;margin-bottom:14px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wgrid div{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}.wgrid b{display:block;font-size:24px}.wgrid span{font-size:12.5px;opacity:.9}
+.wfun{margin-top:10px;font-size:14.5px}.mch{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;margin-top:14px;height:78px}.mch div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%}.mch i{display:block;width:100%;border-radius:4px;background:rgba(255,255,255,.75)}.mch span{font-size:10px;opacity:.85}
 </style></head><body><div class="wrap" id="app"><div class="top"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="v1" d="M23 31 V8" stroke-width="5.5"/><path class="v2" d="M31 28 C29 16 32 8 39 7 C46 6 51 11 51 18 L51 27" stroke-width="6.5"/><path class="v2" d="M35 8 V2.5 M40 6.5 V1.5 M45 7.5 L47 2.5" stroke-width="3"/><path class="v3" d="M37 29 C38 22 42 19 48 19" stroke-width="6"/><path class="v3" d="M46 19 L52 16 M47 20 L53 23" stroke-width="3"/></g><path class="b2" d="M17 33 C12 31 9 36 11 41 C13 39 15 36 17 33 Z"/><path class="b" d="M18 29 C11 34 10 46 16 54 C19 58 23 61 26 61 C35 58 46 51 51 42 C55 34 51 27 43 25.5 C35 24 26 25 18 29 Z"/><g class="cor" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M33 28 C35 38 33 49 27 58"/><path d="M34 39 C39 40 43 43 45 47"/><path d="M31 46 C26 46 21 48 18 51"/></g></svg><div><div class="brand">ICTUS CORDIS · LUKA STANIŠIĆ</div><h1 id="hi">Moj trening</h1></div></div><div class="skel"></div><div class="skel" style="height:90px"></div><div class="skel"></div></div>
 <script>
 const MOST="https://script.google.com/macros/s/AKfycbw_bJyj3ALXAbAkqHPBo364FzvW8njtPtfthzVPqO2JxwBaFvOEFWkUBk461pYARwWP/exec";
@@ -229,25 +247,99 @@ function fmtD(d,long){const n=d.getUTCDate()+". "+MN[d.getUTCMonth()];return lon
 function kgItems(ex){const o=[];ex.forEach(l=>splitTop(l).forEach(tok=>tok.split(/\s+SS\s+/i).forEach(p=>{const m=p.match(/\(([^)]*?(\d+(?:[.,]\d+)?)\s*kg[^)]*)\)/i);if(!m)return;const nm=p.replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();if(!nm)return;o.push({nm,k:vxNorm(nm),kg:parseFloat(m[2].replace(",",".")),txt:m[1]})})));return o}
 function spark(pts){const W=200,H=44,p=4;const xs=pts.map((_,i)=>i),ys=pts.map(x=>x.kg);const y0=Math.min(...ys),y1=Math.max(...ys);const X=i=>p+(W-2*p)*(pts.length<2?0.5:i/(pts.length-1)),Y=v=>y1===y0?H/2:H-p-(H-2*p)*(v-y0)/(y1-y0);
   const d=pts.map((q,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(q.kg).toFixed(1)).join(" ");return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="${d} L${X(pts.length-1).toFixed(1)} ${H} L${X(0).toFixed(1)} ${H}Z"/><path class="ln" d="${d}"/><circle class="dt" cx="${X(pts.length-1).toFixed(1)}" cy="${Y(pts[pts.length-1].kg).toFixed(1)}" r="4"/></svg>`}
-function render(J){const all=parseRows(J.rows||[]);const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+let JJ=null,TAB="home";try{TAB=sessionStorage.getItem("kt")||"home"}catch(e){}
+const MS=["sij","velj","ožu","tra","svi","lip","srp","kol","ruj","lis","stu","pro"],MF=["Siječanj","Veljača","Ožujak","Travanj","Svibanj","Lipanj","Srpanj","Kolovoz","Rujan","Listopad","Studeni","Prosinac"];
+const nf=v=>String(+(+v).toFixed(1)).replace(".",",");
+function setsReps(txt){const m=String(txt||"").match(/(\d+)\s*[x×]\s*(\d+)(?!\s*(?:sec|s\b|min|m\b))/i);return m?{sets:+m[1],reps:+m[2]}:null}
+function analyze(J){const all=parseRows(J.rows||[]);const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
   const past=all.filter(x=>x.date.getTime()<today),fut=all.filter(x=>x.date.getTime()>=today);
-  const ime=String(J.ime||"").trim();document.title="Moj trening · "+(ime||"ICTUS CORDIS");
-  let h=`<div class="top">${$("#app .top").innerHTML}</div>`;
-  const nx=fut[0];
-  if(nx)h+=`<div class="card hero"><div class="lbl">${nx.date.getTime()===today?"Danas":"Sljedeći trening"}</div><div class="big">${fmtD(nx.date,true)}${nx.tm?" · "+esc(nx.tm):""}</div><div class="exb">${exList(nx.ex,true)}</div></div>`;
-  const y=now.getFullYear(),mo=now.getMonth();const inY=past.filter(x=>x.date.getUTCFullYear()===y).length,inM=past.filter(x=>x.date.getUTCFullYear()===y&&x.date.getUTCMonth()===mo).length;
-  const wk=d=>{const t=d.getTime();const di=(d.getUTCDay()+6)%7;return t-di*864e5};const W=new Set(past.map(x=>wk(x.date)));let st=0;let c=wk(new Date(today));if(!W.has(c))c-=7*864e5;while(W.has(c)){st++;c-=7*864e5}
-  const lastO=[...past].reverse().find(x=>x.ord!=null);const owe=lastO?(lastO.pl?0:lastO.ord):null;const cij=parseFloat(String(J.cijena||"").replace(",","."));
-  h+=`<div class="stats"><div class="st"><b>${inM}</b><span>treninga ovaj mjesec</span></div><div class="st"><b>${inY}</b><span>treninga u ${y}.</span></div><div class="st"><b>${st}</b><span>${st===1?"tjedan":"tjedana"} zaredom</span></div>${owe!=null?`<div class="st pay"><b>${owe}</b><span>${owe===0?"sve plaćeno ✓":"od zadnjeg plaćanja"+(cij?` · ${(owe*cij).toFixed(0)} €`:"")}</span></div>`:""}</div>`;
-  const ser=new Map();past.forEach(x=>kgItems(x.ex).forEach(it=>{if(!ser.has(it.k))ser.set(it.k,{nm:it.nm,pts:[]});ser.get(it.k).pts.push({kg:it.kg,date:x.date,txt:it.txt})}));
-  const top=[...ser.values()].filter(s=>s.pts.length>=2).sort((a,b)=>b.pts.length-a.pts.length).slice(0,6);
-  if(top.length){h+=`<h2>Napredak</h2><div class="prog">${top.map(s=>{const p=s.pts.slice(-12);const best=Math.max(...s.pts.map(q=>q.kg));const first=s.pts[0].kg,last=s.pts[s.pts.length-1].kg;const vid=vxOf(s.nm);
-    return `<div class="pc"><div class="n">${vid&&VX[vid]?`<button type="button" class="vxi" data-vx="${vid}" data-nm="${esc(s.nm)}" aria-label="Kako se izvodi">${vxThumb(vid)}</button>`:""}<span>${esc(s.nm)}</span></div><div class="kg">${String(last).replace(".",",")} <small>kg zadnje</small></div><div class="muted" style="font-size:13px">rekord ${String(best).replace(".",",")} kg${last>first?` · <span class="up">+${String(+(last-first).toFixed(1)).replace(".",",")} kg</span>`:""}</div>${spark(p)}</div>`}).join("")}</div>`}
-  const rec=[...past].reverse().slice(0,6);
-  if(rec.length)h+=`<h2>Zadnji treninzi</h2><div class="card">${rec.map(x=>`<div class="tr"><div class="d">${fmtD(x.date,true)}${x.ord!=null?`<small>${x.ord}. trening</small>`:""}</div>${exList(x.ex)}</div>`).join("")}</div>`;
-  if(!past.length&&!nx)h+=`<div class="card">Još nema upisanih treninga.</div>`;
-  h+=`<div class="foot">Dodirni sličicu uz vježbu za animaciju izvedbe.<br>Ovaj link je samo tvoj – nemoj ga dijeliti.<br>Osvježeno ${new Date(J.t||Date.now()).toLocaleString("hr-HR",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}</div>`;
-  $("#app").innerHTML=h}
+  const ser=new Map(),prs=[];let ton=0,tonY=0;const Y=now.getMonth()===0&&now.getDate()<15?now.getFullYear()-1:now.getFullYear();
+  past.forEach(x=>kgItems(x.ex).forEach(it=>{const sr=setsReps(it.txt);if(!ser.has(it.k))ser.set(it.k,{nm:it.nm,pts:[],best:0});const S_=ser.get(it.k);
+    if(S_.pts.length&&it.kg>S_.best)prs.push({nm:it.nm,kg:it.kg,prev:S_.best,date:x.date,k:it.k});S_.best=Math.max(S_.best,it.kg);S_.pts.push({kg:it.kg,date:x.date,sr});
+    if(sr){const t=it.kg*sr.sets*sr.reps;ton+=t;if(x.date.getUTCFullYear()===Y)tonY+=t}}));
+  const wk=t=>{const d=new Date(t);return t-((d.getUTCDay()+6)%7)*864e5};const W=new Set(past.map(x=>wk(x.date.getTime())));
+  let st=0;let c=wk(today);if(!W.has(c))c-=7*864e5;while(W.has(c)){st++;c-=7*864e5}
+  const ws=[...W].sort((a,b)=>a-b);let best=0,run=0,prev=null;ws.forEach(w=>{run=prev!=null&&w-prev===7*864e5?run+1:1;best=Math.max(best,run);prev=w});
+  return {all,past,fut,today,ser,prs,ton,tonY,Y,st,longest:best,W,wk}}
+function badges(A){const n=A.past.length,out=[];const T=[[1,"🌱","Prvi trening"],[10,"💪","10 treninga"],[25,"🔥","25 treninga"],[50,"⭐","50 treninga"],[75,"🚀","75 treninga"],[100,"🏆","100 treninga"],[150,"👑","150 treninga"],[200,"💎","200 treninga"],[300,"🦾","300 treninga"]];
+  T.forEach(([v,e,t])=>out.push({on:n>=v,e,t,kind:"n",v}));
+  [[4,"📆","4 tjedna zaredom"],[8,"🗓️","8 tjedana zaredom"],[12,"⚡","12 tjedana zaredom"],[26,"🌟","Pola godine zaredom"]].forEach(([v,e,t])=>out.push({on:A.longest>=v,e,t,kind:"s",v}));
+  const p=A.prs.length;[[1,"🥇","Prvi rekord"],[5,"🎯","5 rekorda"],[10,"🏅","10 rekorda"],[25,"🏋️","25 rekorda"]].forEach(([v,e,t])=>out.push({on:p>=v,e,t,kind:"p",v}));
+  if(A.ton>=1000)out.push({on:true,e:"🐘",t:`${nf(A.ton/1000)} t ukupno podignuto`,kind:"t"});
+  return out}
+function nextGoal(A){const n=A.past.length;const g=[10,25,50,75,100,150,200,300,400,500].find(v=>v>n);return g?{g,n,pct:Math.round(100*n/g)}:null}
+const CAT=[["Noge",/^(CUC|GOBLET|BOX|LEG ?P|BUGAR|SPLIT|ISKOR|STR ?ISK|STEP|NAGAZ|MRTVO|J ?MRTVO|SUMO|RDL|LOZE|HIP|MOST|HIPEREK|EKST|ADD|ABD|LIST|KDK|ZANOZ|ODNOZ|NORDIJ|WS|MONSTER|TIBIAL|SANJK|SLED|JEDNONOZ)/],
+  ["Leđa",/^(LAT|HALF KNEEL LAT|SEATED|J ?VES|VES|ZGIB|PULLOVER|FACE ?PULL|CHEST SUPP|T BAR|TRX|LANDMINE VES)/],["Prsa i ramena",/^(BENC|KKB|POT|SKLEK|RAMENI|FLY|LANDMINE|PRESS|ODRUC|VANJ|WALL SL|Y T W|PRONE|CUBAN|BOTTOMS)/],
+  ["Ruke",/^(BIC|TRIC)/],["Trup",/^(PLANK|B ?PLANK|PALOFF|DEAD ?BUG|BANANA|POD N|SKLOPKE|ST ?OTKL|OTKL|SUITCASE|FARMER|TRBUH|SLAM|B ?SLAM|TWIST|CHOP|REV|BIRD|STAR)/]];
+function exNames(ex){const o=[];ex.forEach(l=>splitTop(l).forEach(tok=>tok.split(/\s+SS\s+/i).forEach(p=>{const n=vxNorm(p.replace(/\([^)]*\)/g," ")).replace(/^B /,"B ");if(n&&!/^(BICIKL|ZAGRIJ|TRAKA|SOBNI)/.test(n))o.push(n)})));return o}
+function catBars(A){const from=A.today-56*864e5;const cnt=CAT.map(()=>0);let tot=0;A.past.filter(x=>x.date.getTime()>=from).forEach(x=>exNames(x.ex).forEach(n=>{const i=CAT.findIndex(c=>c[1].test(n));if(i>=0){cnt[i]++;tot++}}));
+  if(!tot)return "";const mx=Math.max(...cnt);return `<div class="card"><div class="muted sm">Zadnjih 8 tjedana – koliko vježbi po dijelu tijela</div>${CAT.map((c,i)=>`<div class="bar"><span>${c[0]}</span><i><b style="width:${Math.round(100*cnt[i]/mx)}%"></b></i><em>${Math.round(100*cnt[i]/tot)}%</em></div>`).join("")}</div>`}
+function heat(A){const cur=A.wk(A.today);const trained=new Set(A.past.map(x=>x.date.getTime())),plan=new Set(A.fut.map(x=>x.date.getTime()));let h=`<div class="heat">`;
+  for(let w=11;w>=-1;w--){const mon=cur-w*7*864e5;for(let d=0;d<5;d++){const t=mon+d*864e5;const cls=trained.has(t)?"on":plan.has(t)?"pl":t>A.today?"fu":"";h+=`<i class="${cls}${t===A.today?" td":""}" title="${fmtD(new Date(t))}"></i>`}}
+  return h+`</div><div class="hleg"><span><i class="on"></i> odrađeno</span><span><i class="pl"></i> dogovoreno</span><span>zadnja 3 mjeseca</span></div>`}
+function icsBtn(x){if(!x.tm)return "";return `<button type="button" class="btn2" data-ics="${x.date.getTime()}|${esc(x.tm)}">📅 Dodaj u kalendar</button>`}
+function icsDl(v){const [t,tm]=v.split("|");const d=new Date(+t);const [hh,mm]=tm.split(":").map(Number);const p=n=>String(n).padStart(2,"0");
+  const s=`${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}T${p(hh)}${p(mm)}00`,e=`${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}T${p(hh+1)}${p(mm)}00`;
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ICTUS CORDIS//HR","BEGIN:VEVENT",`UID:${s}-ictus@ictuscordis`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART;TZID=Europe/Zagreb:${s}`,`DTEND;TZID=Europe/Zagreb:${e}`,"SUMMARY:Trening – ICTUS CORDIS","BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:Trening za sat vremena","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="trening.ics";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+function vHome(A,J){let h="";const nx=A.fut[0];
+  if(nx)h+=`<div class="card hero"><div class="lbl">${nx.date.getTime()===A.today?"Danas":"Sljedeći trening"}</div><div class="big">${fmtD(nx.date,true)}${nx.tm?" · "+esc(nx.tm):""}</div><div class="exb">${exList(nx.ex,true)}</div>${icsBtn(nx)}</div>`;
+  if(A.fut.length>1)h+=`<h2>Dogovoreni termini</h2><div class="card">${A.fut.slice(1,8).map(x=>`<div class="ft"><span>${fmtD(x.date,true)}</span><b>${esc(x.tm||"")}</b>${icsBtn(x)}</div>`).join("")}</div>`;
+  const now=new Date(),y=now.getFullYear(),mo=now.getMonth();const inY=A.past.filter(x=>x.date.getUTCFullYear()===y).length,inM=A.past.filter(x=>x.date.getUTCFullYear()===y&&x.date.getUTCMonth()===mo).length;
+  const lastO=[...A.past].reverse().find(x=>x.ord!=null);const owe=lastO?(lastO.pl?0:lastO.ord):null;const cij=parseFloat(String(J.cijena||"").replace(",","."));
+  h+=`<div class="stats"><div class="st"><b>${inM}</b><span>treninga ovaj mjesec</span></div><div class="st"><b>${inY}</b><span>treninga u ${y}.</span></div><div class="st"><b>${A.st}</b><span>${A.st===1?"tjedan":"tjedana"} zaredom</span></div>${owe!=null?`<div class="st pay"><b>${owe}</b><span>${owe===0?"sve plaćeno ✓":"od zadnjeg plaćanja"+(cij?` · ${(owe*cij).toFixed(0)} €`:"")}</span></div>`:`<div class="st"><b>${A.prs.length}</b><span>osobnih rekorda</span></div>`}</div>`;
+  const ng=nextGoal(A);if(ng)h+=`<div class="card goal"><div><b>Sljedeći cilj: ${ng.g}. trening</b><span class="muted sm">još ${ng.g-ng.n}</span></div><i><b style="width:${ng.pct}%"></b></i></div>`;
+  const rp=A.prs.filter(p=>p.date.getTime()>=A.today-30*864e5).reverse();
+  if(rp.length)h+=`<h2>🎉 Novi rekordi</h2><div class="card">${rp.slice(0,5).map(p=>`<div class="ft"><span><b>${esc(p.nm)}</b> <span class="muted sm">${fmtD(p.date)}</span></span><b class="up">${nf(p.kg)} kg <small>(+${nf(p.kg-p.prev)})</small></b></div>`).join("")}</div>`;
+  h+=`<h2>Dosljednost</h2><div class="card">${heat(A)}</div>`;
+  const B=badges(A).filter(b=>b.on);if(B.length)h+=`<h2>Postignuća</h2><div class="bdg">${B.slice(-8).reverse().map(b=>`<div><span>${b.e}</span><small>${esc(b.t)}</small></div>`).join("")}</div><button type="button" class="lnk" data-tab="god">Sva postignuća i moja godina →</button>`;
+  if(!A.past.length&&!nx)h+=`<div class="card">Još nema upisanih treninga.</div>`;return h}
+function vRek(A){const L=[...A.ser.values()].filter(s=>s.best>0).map(s=>{const bp=s.pts.filter(p=>p.kg===s.best).pop();let e1=0;s.pts.forEach(p=>{if(p.sr&&p.sr.reps<=12){const v=p.kg*(1+p.sr.reps/30);if(v>e1)e1=v}});return {...s,bp,e1,n:s.pts.length}}).sort((a,b)=>b.n-a.n);
+  if(!L.length)return `<div class="card">Rekordi će se pojaviti kad se upišu kilaže.</div>`;
+  return `<div class="muted sm" style="margin:0 4px 10px">Najveća kilaža za svaku vježbu. 🆕 = rekord u zadnja 2 tjedna. „Max“ je procjena za 1 ponavljanje.</div><div class="card">${L.map(s=>{const vid=vxOf(s.nm);const nw=s.bp.date.getTime()>=A.today-14*864e5&&s.pts.length>1&&s.pts[0].kg<s.best;
+    return `<div class="rk"><div class="n">${vid&&VX[vid]?`<button type="button" class="vxi" data-vx="${vid}" data-nm="${esc(s.nm)}" aria-label="Kako se izvodi">${vxThumb(vid)}</button>`:""}<span><b>${esc(s.nm)}</b>${nw?" 🆕":""}<small>${fmtD(s.bp.date)}${s.bp.sr?` · ${s.bp.sr.sets}×${s.bp.sr.reps}`:""}${s.e1>s.best*1.02&&s.best>=20?` · max ≈ ${nf(Math.round(s.e1*2)/2)} kg`:""}</small></span></div><b class="kgb">${nf(s.best)} kg</b></div>`}).join("")}</div>`}
+function bigChart(pts){const W=320,H=110,p=8;const ys=pts.map(x=>x.kg);let y0=Math.min(...ys),y1=Math.max(...ys);if(y0===y1){y0-=1;y1+=1}const X=i=>p+(W-2*p)*(pts.length<2?.5:i/(pts.length-1)),Yf=v=>H-18-(H-30)*(v-y0)/(y1-y0);
+  const d=pts.map((q,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Yf(q.kg).toFixed(1)).join(" ");
+  return `<svg class="bc" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="ar" d="${d} L${X(pts.length-1)} ${H-18} L${X(0)} ${H-18}Z"/><path class="ln" d="${d}"/>${pts.map((q,i)=>`<circle class="dt" cx="${X(i).toFixed(1)}" cy="${Yf(q.kg).toFixed(1)}" r="${i===pts.length-1?4:2.5}"/>`).join("")}<text x="${p}" y="${H-3}">${fmtD(pts[0].date)}</text><text x="${W-p}" y="${H-3}" text-anchor="end">${fmtD(pts[pts.length-1].date)}</text></svg>`}
+function vNap(A){const L=[...A.ser.values()].filter(s=>s.pts.length>=2).sort((a,b)=>b.pts.length-a.pts.length);let h=catBars(A);
+  if(!L.length)return h+`<div class="card">Graf napretka pojavi se nakon dva treninga s upisanom kilažom.</div>`;
+  return h+L.map(s=>{const p=s.pts.slice(-20);const first=s.pts[0].kg,last=s.pts[s.pts.length-1].kg;const vid=vxOf(s.nm);const pc=first?Math.round(100*(s.best-first)/first):0;
+    return `<div class="card np"><div class="n">${vid&&VX[vid]?`<button type="button" class="vxi" data-vx="${vid}" data-nm="${esc(s.nm)}" aria-label="Kako se izvodi">${vxThumb(vid)}</button>`:""}<b>${esc(s.nm)}</b><span class="muted sm">${s.pts.length}×</span></div><div class="nrow"><div><b class="kgb">${nf(last)} kg</b><small class="muted"> zadnje</small></div><div class="muted sm">rekord ${nf(s.best)} kg${s.best>first?` · <span class="up">+${nf(s.best-first)} kg (${pc}%)</span>`:""}</div></div>${bigChart(p)}</div>`}).join("")}
+function vPov(A){if(!A.past.length)return `<div class="card">Još nema odrađenih treninga.</div>`;const G=new Map();[...A.past].reverse().forEach(x=>{const k=x.date.getUTCFullYear()+"-"+x.date.getUTCMonth();if(!G.has(k))G.set(k,[]);G.get(k).push(x)});let i=0;
+  return [...G].map(([k,arr])=>{const [y,m]=k.split("-").map(Number);return `<details class="card mon"${i++===0?" open":""}><summary><b>${MF[m]} ${y}.</b><span class="muted sm">${arr.length} ${arr.length===1?"trening":arr.length<5?"treninga":"treninga"}</span></summary>${arr.map(x=>`<div class="tr"><div class="d">${fmtD(x.date,true)}${x.ord!=null?`<small>${x.ord}. trening</small>`:""}</div>${exList(x.ex)}</div>`).join("")}</details>`}).join("")}
+function yearStats(A){const Y=A.Y;const yr=A.past.filter(x=>x.date.getUTCFullYear()===Y);const fq=new Map();yr.forEach(x=>new Set(exNames(x.ex)).forEach(n=>fq.set(n,(fq.get(n)||0)+1)));
+  const fav=[...fq].sort((a,b)=>b[1]-a[1])[0];const dc=[0,0,0,0,0,0,0];yr.forEach(x=>dc[x.date.getUTCDay()]++);const fd=dc.indexOf(Math.max(...dc));
+  let gain=null;A.ser.forEach(s=>{const p=s.pts.filter(q=>q.date.getUTCFullYear()===Y);if(p.length>=3){const g=Math.max(...p.map(q=>q.kg))-p[0].kg;if(g>0&&(!gain||g>gain.g))gain={nm:s.nm,g,from:p[0].kg,to:Math.max(...p.map(q=>q.kg))}}});
+  const mc=Array(12).fill(0);yr.forEach(x=>mc[x.date.getUTCMonth()]++);const prY=A.prs.filter(p=>p.date.getUTCFullYear()===Y).length;
+  const wY=[...A.W].filter(w=>new Date(w+4*864e5).getUTCFullYear()===Y).length;return {Y,n:yr.length,fav,fd,gain,mc,prY,wY,ton:A.tonY}}
+function vGod(A,J){const S_=yearStats(A);const ime=niceName(J.ime);let h=`<div class="card wr"><div class="lbl">Moja ${S_.Y}.</div><div class="wbig">${S_.n}</div><div class="wsub">treninga s Lukom</div>
+  <div class="wgrid"><div><b>${S_.wY}</b><span>tjedana s treningom</span></div><div><b>${A.longest}</b><span>najduži niz tjedana</span></div>${S_.prY?`<div><b>${S_.prY}</b><span>osobnih rekorda</span></div>`:`<div><b>${DN[S_.fd]?DN[S_.fd].replace(/^./,c=>c.toUpperCase()):"–"}</b><span>omiljeni dan</span></div>`}${S_.ton>=100?`<div><b>${S_.ton>=1000?nf(S_.ton/1000)+" t":Math.round(S_.ton)+" kg"}</b><span>ukupno podignuto</span></div>`:`<div><b>${DN[S_.fd]?DN[S_.fd].slice(0,3):"–"}</b><span>omiljeni dan</span></div>`}</div>
+  ${S_.ton>=1400?`<div class="wfun">To je kao da si podigao/la ${Math.round(S_.ton/1400)} ${Math.round(S_.ton/1400)===1?"automobil":"automobila"} 🚗</div>`:""}
+  ${S_.gain?`<div class="wfun">Najveći napredak: <b>${esc(S_.gain.nm)}</b> ${nf(S_.gain.from)} → ${nf(S_.gain.to)} kg 💪</div>`:""}${S_.fav?`<div class="wfun">Najčešća vježba: <b>${esc(S_.fav[0])}</b> (${S_.fav[1]}×)</div>`:""}
+  <div class="mch">${S_.mc.map((v,i)=>`<div><i style="height:${Math.max(4,Math.round(60*v/Math.max(1,...S_.mc)))}px"></i><span>${MS[i].slice(0,1).toUpperCase()}</span></div>`).join("")}</div>
+  <button type="button" class="btn2 wsh" data-share="1">📤 Podijeli svoju godinu</button></div>`;
+  const B=badges(A);h+=`<h2>Postignuća</h2><div class="bdg all">${B.map(b=>`<div class="${b.on?"":"off"}"><span>${b.e}</span><small>${esc(b.t)}</small></div>`).join("")}</div>`;return h}
+async function shareYear(){const A=analyze(JJ),S_=yearStats(A);const ime=niceName(JJ.ime);const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
+  const gr=g.createLinearGradient(0,0,1080,1350);gr.addColorStop(0,"#ff9566");gr.addColorStop(.55,"#f0643c");gr.addColorStop(1,"#c9303f");g.fillStyle=gr;g.fillRect(0,0,1080,1350);
+  g.fillStyle="rgba(255,255,255,.12)";g.beginPath();g.arc(930,170,260,0,7);g.fill();g.beginPath();g.arc(120,1250,220,0,7);g.fill();
+  const F=(w,s)=>`${w} ${s}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;g.fillStyle="#fff";g.textBaseline="alphabetic";
+  g.font=F(800,40);g.globalAlpha=.85;g.fillText("ICTUS CORDIS",80,130);g.globalAlpha=1;g.font=F(800,96);g.fillText(`${ime?ime+", ":""}tvoja`,80,260);g.fillText(`${S_.Y}.`,80,370);
+  g.font=F(800,260);g.fillText(String(S_.n),70,640);g.font=F(700,52);g.fillText("treninga",80,710);
+  const rows=[[S_.wY,"tjedana s treningom"],[A.longest,"tjedana zaredom (najduže)"],[S_.prY,"osobnih rekorda"]].filter(r=>r[0]);if(S_.ton>=100)rows.push([S_.ton>=1000?nf(S_.ton/1000)+" t":Math.round(S_.ton)+" kg","ukupno podignuto"]);
+  let y=840;rows.forEach(([v,t])=>{g.font=F(800,72);g.fillText(String(v),80,y);const w=g.measureText(String(v)).width;g.font=F(600,40);g.globalAlpha=.9;g.fillText(t,100+w,y-6);g.globalAlpha=1;y+=105});
+  g.font=F(700,36);g.globalAlpha=.9;g.fillText("Trener: Luka Stanišić · Koprivnica",80,1290);g.globalAlpha=1;
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));const file=new File([blob],`moja-${S_.Y}.png`,{type:"image/png"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`Moja ${S_.Y}.`});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+function render(J){JJ=J;const A=analyze(J);const ime=String(J.ime||"").trim();document.title="Moj trening · "+(ime||"ICTUS CORDIS");
+  const T=[["home","🏠","Početna"],["rek","🏆","Rekordi"],["nap","📈","Napredak"],["pov","📅","Povijest"],["god","✨",`${A.Y}.`]];if(!T.some(t=>t[0]===TAB))TAB="home";
+  let h=`<div class="top">${$("#app .top").innerHTML}</div><nav class="tabs">${T.map(t=>`<button type="button" data-tab="${t[0]}" class="${TAB===t[0]?"on":""}"><span>${t[1]}</span>${t[2]}</button>`).join("")}</nav>`;
+  h+=TAB==="rek"?vRek(A):TAB==="nap"?vNap(A):TAB==="pov"?vPov(A):TAB==="god"?vGod(A,J):vHome(A,J);
+  h+=`<div class="foot">Dodirni sličicu uz vježbu za animaciju izvedbe.<br>Na iPhoneu: Dijeli → Dodaj na početni zaslon, pa imaš svoju aplikaciju.<br>Ovaj link je samo tvoj – nemoj ga dijeliti.<br>Osvježeno ${new Date(J.t||Date.now()).toLocaleString("hr-HR",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}</div>`;
+  $("#app").innerHTML=h;const hi=$("#hi");if(hi)hi.textContent=J.ime?"Bok, "+niceName(J.ime)+"!":"Moj trening"}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tab]");if(t&&JJ){TAB=t.dataset.tab;try{sessionStorage.setItem("kt",TAB)}catch(x){}haptic();render(JJ);window.scrollTo(0,0);return}
+  const ic=e.target.closest&&e.target.closest("[data-ics]");if(ic){icsDl(ic.dataset.ics);return}const sh=e.target.closest&&e.target.closest("[data-share]");if(sh&&JJ){shareYear();return}});
+
 function niceName(s){s=String(s||"").trim().split(/\s+/)[0]||"";return s?s[0].toUpperCase()+s.slice(1).toLowerCase():""}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".vxi2");if(!b)return;e.preventDefault();vxOpen(b.dataset.vx,b.dataset.nm)});
 (async()=>{const m=(location.hash+"&"+location.search).match(/[#?&]k=([A-Za-z0-9_-]{20,64})/);
