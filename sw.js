@@ -1,5 +1,5 @@
 /* ICTUS CORDIS – offline: aplikacija se otvara odmah iz spremljene kopije, a nova verzija se preuzme u pozadini. */
-const V='cac640de73';
+const V='360sw2';
 const SHELL='ic-shell-v1',RT='ic-rt-v1';
 const FILES=['./','./index.html','./k.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -13,9 +13,9 @@ self.addEventListener('fetch',e=>{
     const nav=req.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname);
     const isK=/\/k\.html$/.test(u.pathname);const key=isK?'./k.html':(nav?'./index.html':req);
     e.respondWith(caches.open(SHELL).then(async c=>{
-      const hit=await c.match(key,{ignoreSearch:true});
+      const hit=await c.match(key,{ignoreSearch:true});const old=hit&&nav&&!isK?hit.clone():null; /* kopija za usporedbu – hit se troši čim ga stranica dobije */
       const net=fetch(req,{cache:'no-cache'}).then(async r=>{if(r&&r.ok){
-          if(nav&&!isK&&hit){const a=await hdrVer(hit),b=await hdrVer(r);await c.put(key,r.clone());if(a&&b&&a!==b){const cl=await self.clients.matchAll();cl.forEach(x=>x.postMessage({t:'nova',v:b}))}}
+          if(old){const a=await hdrVer(old),b=await hdrVer(r);await c.put(key,r.clone());if(a&&b&&a!==b){const cl=await self.clients.matchAll();cl.forEach(x=>x.postMessage({t:'nova',v:b}))}}
           else await c.put(key,r.clone())}return r});
       if(hit){e.waitUntil(net.catch(()=>{}));return hit}
       return net.catch(()=>c.match(isK?'./k.html':'./index.html'))}));
