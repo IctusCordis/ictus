@@ -302,6 +302,7 @@ const spark=p=>{p=p.slice(-14);if(p.length<2)return"";const y=p.map(q=>q.kg),a=M
 function vDanas(){let h="";const nx=A.fut[0],n=nx?days(nx):0;
   if(nx)h+=`<div class="hero"><div class="when">${rel(n)}${n>1?", sljedeći trening":""}</div><div class="day">${fmtD(nx.date,true)} ${nx.tm?`<small>u ${esc(nx.tm)}</small>`:""}</div>${exs(nx.ex,"last")}<div class="row"><button type="button" class="bt" data-ics="1">Dodaj u kalendar</button><button type="button" class="bt q" data-no="1">Ne mogu doći</button><button type="button" class="bt q" data-ask="1">Predloži termin</button></div></div>`;
   else{const l=A.past[A.past.length-1];h+=`<div class="hero"><div class="when">Sljedeći termin</div><div class="day">Još nije upisan</div><p style="margin-bottom:14px">${l?`Zadnji trening bio je ${fmtD(l.date,true).replace(/^./,c=>c.toLowerCase())}.`:"Ovdje će biti tvoj prvi trening."}</p><div class="row"><button type="button" class="bt" data-ask="1">Predloži Luki termin</button></div></div>`}
+  h+=vZah();
   if(J.poruka)h+=`<section><div class="say"><b>Luka ti poručuje</b>${esc(J.poruka)}</div></section>`;
   if(A.fut.length>1)h+=`<section><h2>Dogovoreni termini</h2>${A.fut.slice(1,8).map(x=>`<div class="ln"><span>${fmtD(x.date,true)}</span><b class="n">${esc(x.tm)}</b></div>`).join("")}</section>`;
   if(J.kuca&&parseCell(J.kuca)){const c=parseCell(J.kuca),t=toks(c.ex);h+=`<section><h2>Kad ne možeš doći</h2><p class="mut">Luka ti je složio trening za doma ili put, ${t.length} ${pl(t.length,"vježba","vježbe","vježbi")}. Vodi te kroz serije i mjeri odmor.</p>${exs(c.ex,"load")}<button type="button" class="bt p w" data-kuca="1">Kreni s treningom</button></section>`}
@@ -363,12 +364,13 @@ function exOpen(k){const v=vxOf(k),ex=v&&VX[v],l=A.byK.get(k);let h=stage(k)+(ex
 const wa=t=>`https://wa.me/${String(J.tel||"").replace(/\D/g,"")}?text=${encodeURIComponent(t)}`;
 /* Mali kalendar: klijent označi dane i sate kad može. Dan u rasporedu označen kao praznik ne može se odabrati. */
 const DS=["ned","pon","uto","sri","čet","pet","sub"],HRS=Array.from({length:14},(_,i)=>i+7),FREE=/BOŽI|PRAZNIK|NOVA GOD|ZATVOREN|NERADN/i;
-let R={};
+let R={},TOK="";
+const iso=t=>new Date(t).toISOString().slice(0,10);
 function noShow(can){const off=new Set();let mon=null;for(const [,a] of J.rows||[]){const t=String(a||"").toUpperCase(),w=(t.match(/^[A-ZČĆŽŠĐ]+/)||[""])[0],m=w==="PONEDJELJAK"&&t.match(/(\d{1,2})\.\s*(\d{1,2})\./);
     if(m){const y=new Date(A.today).getUTCFullYear();mon=[y-1,y,y+1].map(z=>Date.UTC(z,m[2]-1,+m[1])).find(z=>new Date(z).getUTCDay()===1&&Math.abs(z-A.today)<200*DAY)??null}
     if(mon!=null&&w in DOFF&&FREE.test(t))off.add(mon+DOFF[w]*DAY)}
   const n=new Date(NOW()),wd=new Date(A.today).getUTCDay(),st=monOf(A.today)+(wd===6||wd===0?WEEK:0);R={c:can,off,st,h:n.getHours(),sel:new Map(),cur:null};
-  open_(can&&A.fut[0]?"Ne mogu doći":"Predloži termin",`<p>Dodirni dane kad možeš, pa za svaki označi sate.</p><div id="pk"></div><p class="msg" id="mt" style="white-space:pre-line;margin-top:16px"></p><div class="row"><a class="bt p" id="wa" target="_blank" rel="noopener">Pošalji Luki na WhatsApp</a><button type="button" class="bt" data-copy="1">Kopiraj poruku</button></div><p class="mut sm" style="margin-top:12px">Ovo je prijedlog. Termin vrijedi kad ga Luka potvrdi.</p>`);pick()}
+  open_(can&&A.fut[0]?"Ne mogu doći":"Predloži termin",`<p>Dodirni dane kad možeš, pa za svaki označi sate.</p><div id="pk"></div><p class="msg" id="mt" style="white-space:pre-line;margin-top:16px"></p><div class="row"><a class="bt p" id="wa" target="_blank" rel="noopener">Pošalji Luki na WhatsApp</a><button type="button" class="bt" data-copy="1">Kopiraj poruku</button></div><p class="mut sm" style="margin-top:12px">Luka prijedlog dobiva i u svoju aplikaciju. Termin vrijedi kad ga potvrdi.</p>`);pick()}
 const dm=t=>{const d=new Date(t);return d.getUTCDate()+". "+(d.getUTCMonth()+1)+"."},past=(t,h)=>t<A.today||(t===A.today&&h<=R.h);
 function pick(){const f=document.activeElement&&document.activeElement.dataset,key=f&&(f.pd?`[data-pd="${f.pd}"]`:f.ph?`[data-ph="${f.ph}"]`:null);let h=`<div class="pc">${["pon","uto","sri","čet","pet"].map(x=>`<span>${x}</span>`).join("")}`;
   for(let i=0;i<21;i++){if(i%7>4)continue;const t=R.st+i*DAY,s=R.sel.get(t),no=R.off.has(t)||past(t,HRS[HRS.length-1]),d=new Date(t);
@@ -376,6 +378,14 @@ function pick(){const f=document.activeElement&&document.activeElement.dataset,k
   h+=`</div>`;const c=R.cur,s=c!=null&&R.sel.get(c);
   if(s)h+=`<div class="mh" style="margin:16px 0 8px"><h3>${fmtD(new Date(c),true)}</h3><button type="button" class="bt" style="width:auto;font-size:15px" data-prm="1">Ukloni dan</button></div><div class="ph">${HRS.map(x=>`<button type="button" data-ph="${x}" ${past(c,x)?"disabled":""} aria-pressed="${s.has(x)}" aria-label="od ${x} do ${x+1} sati">${x}–${x+1}</button>`).join("")}</div><p class="mut sm" style="margin-top:8px">${s.size?"":"Ako ne označiš sate, u poruci piše da možeš bilo kada."}</p>${R.sel.size>1&&s.size?`<button type="button" class="bt w" data-pall="1">Isti sati za sve označene dane</button>`:""}`;
   $("#pk").innerHTML=h;if(key){const e=$(key);if(e)e.focus({preventScroll:true})}msg()}
+/* prijedlog ide i izravno u Lukinu aplikaciju; keepalive jer se u istom trenutku otvara WhatsApp */
+async function zSend(){const ne=R.c&&A.fut[0]?iso(+A.fut[0].date):"";if(DEMO||!TOK||(!R.sel.size&&!ne))return;const dani=[...R.sel].sort((a,b)=>a[0]-b[0]).map(([t,s])=>[iso(t),[...s].sort((a,b)=>a-b)]);
+  try{const j=await fetch(MOST,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({op:"zahtjev",t:TOK,dani,ne})}).then(r=>r.json());
+    if(j&&j.ok){J.zahtjev=j.zahtjev;LS.set(CK,JSON.stringify(J));if(D.open)D.close();render();toast("Luka je dobio prijedlog.")}else toast("Prijedlog nije stigao u Lukinu aplikaciju. Pošalji poruku na WhatsApp.")}
+  catch(e){toast("Prijedlog nije stigao u Lukinu aplikaciju. Pošalji poruku na WhatsApp.")}}
+function vZah(){const z=J.zahtjev;if(!z||!z.dani)return"";const d=z.dani.map(([k,h])=>[Date.parse(k),h]).filter(x=>x[0]>=A.today);
+  if(z.s==="novo"&&d.length)return `<section><div class="say"><b>Tvoj prijedlog čeka potvrdu</b>${d.map(([t,h])=>`${DS[new Date(t).getUTCDay()]} ${dm(t)} ${h.length?hrs(new Set(h)):"bilo kada"}`).join("\n")}</div></section>`;
+  if(z.s==="zatvoreno"&&d.length&&NOW()-Date.parse(z.t)<7*DAY)return `<section><div class="say"><b>Predloženi termini ne odgovaraju</b>Luka u tim terminima nema mjesta. Predloži druge.</div></section>`;return""}
 /* 16,17,18 -> 16–19 h */
 function hrs(s){const a=[...s].sort((x,y)=>x-y),o=[];for(const x of a){const l=o[o.length-1];if(l&&l[1]===x)l[1]=x+1;else o.push([x,x+1])}return o.map(x=>x.join("–")).join(", ")+" h"}
 function msg(){const nx=A.fut[0],L=[...R.sel].sort((a,b)=>a[0]-b[0]).map(([t,s])=>`• ${DS[new Date(t).getUTCDay()]} ${dm(t)} ${s.size?hrs(s):"bilo kada"}`);let t="Bok Luka! ";
@@ -416,7 +426,7 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest(s);let b
   else if(b=q("[data-ph]")){const s=R.sel.get(R.cur),x=+b.dataset.ph;s.has(x)?s.delete(x):s.add(x);haptic();pick()}
   else if(q("[data-prm]")){R.sel.delete(R.cur);R.cur=[...R.sel.keys()].pop()??null;pick()}
   else if(q("[data-pall]")){const s=R.sel.get(R.cur);for(const t of R.sel.keys())R.sel.set(t,new Set([...s].filter(x=>!past(t,x))));pick();toast("Sati su kopirani na sve označene dane.")}
-  else if(q("[data-copy]")){try{await navigator.clipboard.writeText(R.t);toast("Poruka je kopirana.")}catch(x){toast("Kopiranje nije uspjelo. Označi tekst poruke.")}}
+  else if(q("#wa"))zSend();else if(q("[data-copy]")){try{await navigator.clipboard.writeText(R.t);toast("Poruka je kopirana.")}catch(x){toast("Kopiranje nije uspjelo. Označi tekst poruke.")}}
   else if(q("[data-kuca]"))kuca();else if(q("[data-set]"))setDone();
   else if(b=q("[data-sec]")){b.disabled=true;b.textContent="Drži!";count(K.L[K.i].s.reps,setDone)}
   else if(b=q("[data-rest]")){K.rest=+b.dataset.rest;kDraw()}else if(q("[data-skip]")){K.ph="work";kDraw()}
@@ -427,6 +437,6 @@ const err=t=>{$("#app").innerHTML=`<div class="er"><h2>${esc(t)}</h2></div>`;$("
 async function load(t){try{const r=await fetch(MOST,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({op:"klijent",t}),redirect:"follow"});const j=await r.json();if(j&&j.ok){LS.set(CK,JSON.stringify(j));J=j;render()}else{LS.del(CK);J=null;err(j&&j.error||"Link ne vrijedi.")}}catch(e){if(!J)err("Nema veze s internetom. Pokušaj ponovno malo kasnije.");else toast("Nema veze. Prikazani su zadnji spremljeni podaci.")}}
 TAB=LS.get("kt")||"danas";
 if(DEMO){J=DEMO.J;CK="demo";TAB="danas";render()}
-else{const m=(location.hash+"&"+location.search).match(/[#?&]k=([A-Za-z0-9_-]{20,64})/);if(!m)err("Ovaj link nije potpun. Javi se Luki za novi.");else{CK="ick_"+m[1];try{const c=JSON.parse(LS.get(CK)||"null");if(c&&c.ok){J=c;render()}}catch(e){}load(m[1]);let at=Date.now();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!D.open&&Date.now()-at>6e5){at=Date.now();load(m[1])}})}}
+else{const m=(location.hash+"&"+location.search).match(/[#?&]k=([A-Za-z0-9_-]{20,64})/);if(!m)err("Ovaj link nije potpun. Javi se Luki za novi.");else{CK="ick_"+m[1];TOK=m[1];try{const c=JSON.parse(LS.get(CK)||"null");if(c&&c.ok){J=c;render()}}catch(e){}load(m[1]);let at=Date.now();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!D.open&&Date.now()-at>6e5){at=Date.now();load(m[1])}})}}
 }
 </script></body></html>
