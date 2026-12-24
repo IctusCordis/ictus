@@ -38,7 +38,7 @@ ul.cue{margin:0 0 16px;padding-left:20px}ul.cue li{margin:4px 0}.cht{width:100%;
 .big{font:700 84px/1 var(--num);text-align:center;margin:6px 0}.dots{display:flex;justify-content:center;gap:8px;margin:8px 0 14px}.dots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ac)}.dots i.on{background:var(--ac)}.c{text-align:center}
 .bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;text-align:center;font-size:13.5px;line-height:1.25}.bd svg{width:58px;height:58px;display:block;margin:0 auto 5px}.bd .off{color:var(--mut)}
 .year{background:var(--hero);color:#fff;padding:24px 18px}@media(min-width:700px){.year{border-radius:22px}}.year .huge{font:700 132px/.82 var(--num)}.year h2{font-size:30px}.year .fig{margin:22px 0}.year .fig span{color:#fff}.year .bt{background:#fff;color:#a52a1c}
-.msg{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}.pv{width:min(300px,76vw);display:block;margin:0 auto 14px;border-radius:14px}
+.pc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center}.pc span{font-size:13.5px;color:var(--mut)}.pc button{min-height:58px;border:0;border-radius:12px;background:var(--sf);font:700 22px/1 var(--num);padding:6px 2px}.pc small{display:block;font:400 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin-top:4px}.pc button:disabled,.ph button:disabled{opacity:.38;cursor:default}.pc [aria-pressed=true],.ph [aria-pressed=true]{background:var(--hero);color:#fff}.pc .cur{outline:3px solid var(--ink);outline-offset:1px}.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px}.ph button{min-height:46px;border:0;border-radius:12px;background:var(--sf);font-size:15px}.msg{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}.pv{width:min(300px,76vw);display:block;margin:0 auto 14px;border-radius:14px}
 .ft{padding:26px 18px;color:var(--mut);font-size:14px;text-align:center}.demo{background:var(--ink);color:var(--bg);padding:9px 18px;font-size:14px;text-align:center}.er{padding:60px 24px;text-align:center}
 #tst{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;width:max-content;max-width:88vw;z-index:9;font-size:15px}#tst:empty{display:none}
 .sk{height:130px;margin:18px;border-radius:18px;background:var(--sf)}
@@ -300,7 +300,7 @@ const BAR=/^(MRTVO|CUCANJ|BENC|KKB|HIP THRUST|SPLIT SQUAT)$/;
 const spark=p=>{p=p.slice(-14);if(p.length<2)return"";const y=p.map(q=>q.kg),a=Math.min(...y),b=Math.max(...y);return `<svg class="spk" viewBox="0 0 84 34" aria-hidden="true"><path d="${p.map((q,i)=>(i?"L":"M")+(3+78*i/(p.length-1)).toFixed(1)+" "+(b===a?17:30-26*(q.kg-a)/(b-a)).toFixed(1)).join("")}"/></svg>`};
 
 function vDanas(){let h="";const nx=A.fut[0],n=nx?days(nx):0;
-  if(nx)h+=`<div class="hero"><div class="when">${rel(n)}${n>1?", sljedeći trening":""}</div><div class="day">${fmtD(nx.date,true)} ${nx.tm?`<small>u ${esc(nx.tm)}</small>`:""}</div>${exs(nx.ex,"last")}<div class="row"><button type="button" class="bt" data-ics="1">Dodaj u kalendar</button><button type="button" class="bt q" data-no="1">Ne mogu doći</button></div></div>`;
+  if(nx)h+=`<div class="hero"><div class="when">${rel(n)}${n>1?", sljedeći trening":""}</div><div class="day">${fmtD(nx.date,true)} ${nx.tm?`<small>u ${esc(nx.tm)}</small>`:""}</div>${exs(nx.ex,"last")}<div class="row"><button type="button" class="bt" data-ics="1">Dodaj u kalendar</button><button type="button" class="bt q" data-no="1">Ne mogu doći</button><button type="button" class="bt q" data-ask="1">Predloži termin</button></div></div>`;
   else{const l=A.past[A.past.length-1];h+=`<div class="hero"><div class="when">Sljedeći termin</div><div class="day">Još nije upisan</div><p style="margin-bottom:14px">${l?`Zadnji trening bio je ${fmtD(l.date,true).replace(/^./,c=>c.toLowerCase())}.`:"Ovdje će biti tvoj prvi trening."}</p><div class="row"><button type="button" class="bt" data-ask="1">Predloži Luki termin</button></div></div>`}
   if(J.poruka)h+=`<section><div class="say"><b>Luka ti poručuje</b>${esc(J.poruka)}</div></section>`;
   if(A.fut.length>1)h+=`<section><h2>Dogovoreni termini</h2>${A.fut.slice(1,8).map(x=>`<div class="ln"><span>${fmtD(x.date,true)}</span><b class="n">${esc(x.tm)}</b></div>`).join("")}</section>`;
@@ -361,11 +361,26 @@ function exOpen(k){const v=vxOf(k),ex=v&&VX[v],l=A.byK.get(k);let h=stage(k)+(ex
 
 /* ---- poruka Luki: klijent je sam šalje iz svog WhatsAppa ---- */
 const wa=t=>`https://wa.me/${String(J.tel||"").replace(/\D/g,"")}?text=${encodeURIComponent(t)}`;
-let R={};function noShow(can){R={c:can,d:new Set(),p:new Set()};open_(can?"Ne mogu doći":"Predloži termin",`<p>Odaberi kad ti odgovara, a poruka se složi sama.</p><h3 style="margin-top:14px">Dan</h3><div class="ch" data-g="d">${["ponedjeljak","utorak","srijeda","četvrtak","petak"].map(x=>`<button type="button" data-v="${x}" aria-pressed="false">${x}</button>`).join("")}</div><h3>Doba dana</h3><div class="ch" data-g="p">${["ujutro","popodne","navečer"].map(x=>`<button type="button" data-v="${x}" aria-pressed="false">${x}</button>`).join("")}</div><p class="msg" id="mt"></p><div class="row"><a class="bt p" id="wa" target="_blank" rel="noopener">Otvori WhatsApp</a><button type="button" class="bt" data-copy="1">Kopiraj poruku</button></div><p class="mut sm" style="margin-top:12px">Poruka ide tek kad je pošalješ u WhatsAppu.</p>`);msg()}
-const ACC={srijeda:"srijedu"},join=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" ili "+a[a.length-1];
-function msg(){const nx=A.fut[0],d=["ponedjeljak","utorak","srijeda","četvrtak","petak"].filter(x=>R.d.has(x)).map(x=>ACC[x]||x),p=["ujutro","popodne","navečer"].filter(x=>R.p.has(x)),w=[d.length?"u "+join(d):"",p.length?join(p):""].filter(Boolean).join(" ");
-  const day=nx&&(DN[nx.date.getUTCDay()]==="srijeda"?"srijedu":DN[nx.date.getUTCDay()]);
-  const t=R.c&&nx?`Bok Luka, ne mogu doći na trening u ${day} ${nx.date.getUTCDate()}.${nx.date.getUTCMonth()+1}.${nx.tm?" u "+nx.tm:""}. ${w?`Odgovara mi ${w}.`:"Možemo li naći drugi termin?"}`:`Bok Luka, imaš li slobodan termin za trening${w?" "+w:" ovih dana"}?`;$("#mt").textContent=t;$("#wa").href=wa(t);R.t=t}
+/* Mali kalendar: klijent označi dane i sate kad može. Dan u rasporedu označen kao praznik ne može se odabrati. */
+const DS=["ned","pon","uto","sri","čet","pet","sub"],HRS=Array.from({length:14},(_,i)=>i+7),FREE=/BOŽI|PRAZNIK|NOVA GOD|ZATVOREN|NERADN/i;
+let R={};
+function noShow(can){const off=new Set();let mon=null;for(const [,a] of J.rows||[]){const t=String(a||"").toUpperCase(),w=(t.match(/^[A-ZČĆŽŠĐ]+/)||[""])[0],m=w==="PONEDJELJAK"&&t.match(/(\d{1,2})\.\s*(\d{1,2})\./);
+    if(m){const y=new Date(A.today).getUTCFullYear();mon=[y-1,y,y+1].map(z=>Date.UTC(z,m[2]-1,+m[1])).find(z=>new Date(z).getUTCDay()===1&&Math.abs(z-A.today)<200*DAY)??null}
+    if(mon!=null&&w in DOFF&&FREE.test(t))off.add(mon+DOFF[w]*DAY)}
+  const n=new Date(NOW()),wd=new Date(A.today).getUTCDay(),st=monOf(A.today)+(wd===6||wd===0?WEEK:0);R={c:can,off,st,h:n.getHours(),sel:new Map(),cur:null};
+  open_(can&&A.fut[0]?"Ne mogu doći":"Predloži termin",`<p>Dodirni dane kad možeš, pa za svaki označi sate.</p><div id="pk"></div><p class="msg" id="mt" style="white-space:pre-line;margin-top:16px"></p><div class="row"><a class="bt p" id="wa" target="_blank" rel="noopener">Pošalji Luki na WhatsApp</a><button type="button" class="bt" data-copy="1">Kopiraj poruku</button></div><p class="mut sm" style="margin-top:12px">Ovo je prijedlog. Termin vrijedi kad ga Luka potvrdi.</p>`);pick()}
+const dm=t=>{const d=new Date(t);return d.getUTCDate()+". "+(d.getUTCMonth()+1)+"."},past=(t,h)=>t<A.today||(t===A.today&&h<=R.h);
+function pick(){const f=document.activeElement&&document.activeElement.dataset,key=f&&(f.pd?`[data-pd="${f.pd}"]`:f.ph?`[data-ph="${f.ph}"]`:null);let h=`<div class="pc">${["pon","uto","sri","čet","pet"].map(x=>`<span>${x}</span>`).join("")}`;
+  for(let i=0;i<21;i++){if(i%7>4)continue;const t=R.st+i*DAY,s=R.sel.get(t),no=R.off.has(t)||past(t,HRS[HRS.length-1]),d=new Date(t);
+    h+=`<button type="button" data-pd="${t}" ${no?"disabled":""} aria-pressed="${!!s}" class="${t===R.cur?"cur":""}" aria-label="${fmtD(d,true)}${R.off.has(t)?", praznik":""}">${d.getUTCDate()}.<small>${R.off.has(t)?"praznik":s?(s.size?s.size+" h":"bilo kada"):MF[d.getUTCMonth()].slice(0,3).toLowerCase()}</small></button>`}
+  h+=`</div>`;const c=R.cur,s=c!=null&&R.sel.get(c);
+  if(s)h+=`<div class="mh" style="margin:16px 0 8px"><h3>${fmtD(new Date(c),true)}</h3><button type="button" class="bt" style="width:auto;font-size:15px" data-prm="1">Ukloni dan</button></div><div class="ph">${HRS.map(x=>`<button type="button" data-ph="${x}" ${past(c,x)?"disabled":""} aria-pressed="${s.has(x)}" aria-label="od ${x} do ${x+1} sati">${x}–${x+1}</button>`).join("")}</div><p class="mut sm" style="margin-top:8px">${s.size?"":"Ako ne označiš sate, u poruci piše da možeš bilo kada."}</p>${R.sel.size>1&&s.size?`<button type="button" class="bt w" data-pall="1">Isti sati za sve označene dane</button>`:""}`;
+  $("#pk").innerHTML=h;if(key){const e=$(key);if(e)e.focus({preventScroll:true})}msg()}
+/* 16,17,18 -> 16–19 h */
+function hrs(s){const a=[...s].sort((x,y)=>x-y),o=[];for(const x of a){const l=o[o.length-1];if(l&&l[1]===x)l[1]=x+1;else o.push([x,x+1])}return o.map(x=>x.join("–")).join(", ")+" h"}
+function msg(){const nx=A.fut[0],L=[...R.sel].sort((a,b)=>a[0]-b[0]).map(([t,s])=>`• ${DS[new Date(t).getUTCDay()]} ${dm(t)} ${s.size?hrs(s):"bilo kada"}`);let t="Bok Luka! ";
+  if(R.c&&nx){const w=DN[nx.date.getUTCDay()];t+=`Ne mogu doći na trening u ${w==="srijeda"?"srijedu":w} ${dm(+nx.date)}${nx.tm?" u "+nx.tm:""}. `}
+  t+=L.length?`Mogu na trening:\n${L.join("\n")}\nJavi mi koji ti termin odgovara.`:R.c&&nx?"Možemo li naći drugi termin?":"Imaš li slobodan termin za trening ovih dana?";$("#mt").textContent=t;$("#wa").href=wa(t);R.t=t}
 
 /* ---- kalendar: vrijeme je uvijek zagrebačko, i kad je klijent na putu ---- */
 function zg(x){const [h,m]=x.tm.split(":").map(Number),u=+x.date+(h*60+m)*6e4,o=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Zagreb",hour:"2-digit",hourCycle:"h23"}).format(new Date(u-36e5)),d=((+o-new Date(u-36e5).getUTCHours())+24)%24;return u-d*36e5}
@@ -397,7 +412,10 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest(s);let b
   else if(b=q("[data-d]")){SEL=+b.dataset.d;const y=scrollY;render();scrollTo(0,y)}
   else if(b=q("[data-m]")){LS.set(CK+"_m",b.dataset.m);render()}
   else if(q("[data-ics]"))ics();else if(q("[data-no]"))noShow(true);else if(q("[data-ask]"))noShow(false);
-  else if(b=q("[data-v]")){const g=R[b.parentNode.dataset.g],v=b.dataset.v;g.has(v)?g.delete(v):g.add(v);b.setAttribute("aria-pressed",g.has(v));msg()}
+  else if(b=q("[data-pd]")){const t=+b.dataset.pd;if(!R.sel.has(t))R.sel.set(t,new Set());R.cur=t;haptic();pick()}
+  else if(b=q("[data-ph]")){const s=R.sel.get(R.cur),x=+b.dataset.ph;s.has(x)?s.delete(x):s.add(x);haptic();pick()}
+  else if(q("[data-prm]")){R.sel.delete(R.cur);R.cur=[...R.sel.keys()].pop()??null;pick()}
+  else if(q("[data-pall]")){const s=R.sel.get(R.cur);for(const t of R.sel.keys())R.sel.set(t,new Set([...s].filter(x=>!past(t,x))));pick();toast("Sati su kopirani na sve označene dane.")}
   else if(q("[data-copy]")){try{await navigator.clipboard.writeText(R.t);toast("Poruka je kopirana.")}catch(x){toast("Kopiranje nije uspjelo. Označi tekst poruke.")}}
   else if(q("[data-kuca]"))kuca();else if(q("[data-set]"))setDone();
   else if(b=q("[data-sec]")){b.disabled=true;b.textContent="Drži!";count(K.L[K.i].s.reps,setDone)}
