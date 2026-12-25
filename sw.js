@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(req.url);
   if(/script\.google(usercontent)?\.com$/.test(u.hostname))return; /* most – nikad iz spremljene kopije */
   if(u.origin===location.origin){
-    if(/\/(app|go)\.html$/.test(u.pathname))return; /* pomoćne stranice za otvaranje – uvijek s mreže */
+    if(/\/go\.html$/.test(u.pathname))return; /* pomoćna stranica za pozive i mail – uvijek s mreže */
     const nav=req.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname);
     const isK=/\/k\.html$/.test(u.pathname);const key=isK?'./k.html':(nav?'./index.html':req);
     e.respondWith(caches.open(SHELL).then(async c=>{
