@@ -1,9 +1,8 @@
 <!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Otvori ICTUS CORDIS</title>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0e0f11;color:#f2f2ef;font:600 18px -apple-system,system-ui,sans-serif;text-align:center}img{width:88px;height:88px;border-radius:20px;display:block;margin:0 auto 24px}a.g{display:inline-block;padding:18px 28px;border-radius:999px;background:#e5383b;color:#fff;text-decoration:none;font-weight:700}a.p{color:#b9b9b4;font-size:15px;font-weight:500}p{margin:24px 0 0}</style></head>
-<body><div><img src="apple-touch-icon.png" alt=""><a class="g" id="go" href="webapp://ictuscordis.github.io/ictus/">Otvori aplikaciju</a><p><a class="p" href="./">Ostani u pregledniku</a></p></div>
+<body><div><img src="apple-touch-icon.png" alt=""><a class="g" id="go" href="shortcuts://run-shortcut?name=ICTUS">Otvori aplikaciju</a><p><a class="p" href="./">Ostani u pregledniku</a></p></div>
 <script>
-/* webapp:// otvara aplikaciju s početnog zaslona samo na iPhoneu i iPadu; drugdje odmah obična adresa */
+/* iPhone i iPad: gumb pokreće prečac ICTUS, koji otvara aplikaciju s početnog zaslona; drugdje odmah obična adresa */
 (function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
-if(!ios){location.replace("./");return}
-setTimeout(function(){location.href=document.getElementById("go").href},250)})();
+if(!ios)location.replace("./")})();
 </script></body></html>
