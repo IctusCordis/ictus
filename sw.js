@@ -1,5 +1,5 @@
 /* ICTUS CORDIS – offline: aplikacija se otvara odmah iz spremljene kopije, a nova verzija se preuzme u pozadini. */
-const V='360sw2';
+const V='375sw3';
 const SHELL='ic-shell-v1',RT='ic-rt-v1';
 const FILES=['./','./index.html','./k.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
@@ -10,6 +10,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(req.url);
   if(/script\.google(usercontent)?\.com$/.test(u.hostname))return; /* most – nikad iz spremljene kopije */
   if(u.origin===location.origin){
+    if(/\/(app|go)\.html$/.test(u.pathname))return; /* pomoćne stranice za otvaranje – uvijek s mreže */
     const nav=req.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname);
     const isK=/\/k\.html$/.test(u.pathname);const key=isK?'./k.html':(nav?'./index.html':req);
     e.respondWith(caches.open(SHELL).then(async c=>{
