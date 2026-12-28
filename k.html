@@ -370,7 +370,7 @@ function noShow(can){const off=new Set();let mon=null;for(const [,a] of J.rows||
     if(m){const y=new Date(A.today).getUTCFullYear();mon=[y-1,y,y+1].map(z=>Date.UTC(z,m[2]-1,+m[1])).find(z=>new Date(z).getUTCDay()===1&&Math.abs(z-A.today)<200*DAY)??null}
     if(mon!=null&&w in DOFF&&FREE.test(t))off.add(mon+DOFF[w]*DAY)}
   const n=new Date(NOW()),wd=new Date(A.today).getUTCDay(),st=monOf(A.today)+(wd===6||wd===0?WEEK:0);R={c:can,off,st,h:n.getHours(),sel:new Map(),cur:null};
-  open_(can&&A.fut[0]?"Ne mogu doći":"Predloži termin",`<p>Dodirni dane kad možeš, pa za svaki označi sate.</p><div id="pk"></div><p class="msg" id="mt" style="white-space:pre-line;margin-top:16px"></p><div class="row"><a class="bt p" id="wa" target="_blank" rel="noopener">Pošalji Luki na WhatsApp</a><button type="button" class="bt" data-copy="1">Kopiraj poruku</button></div><p class="mut sm" style="margin-top:12px">Luka prijedlog dobiva i u svoju aplikaciju. Termin vrijedi kad ga potvrdi.</p>`);pick()}
+  open_(can&&A.fut[0]?"Ne mogu doći":"Predloži termin",`<p>Dodirni dane kad možeš, pa za svaki označi sate. Još jedan dodir odznači dan.</p><div id="pk"></div><p class="msg" id="mt" style="white-space:pre-line;margin-top:16px"></p><div class="row"><a class="bt p" id="wa" target="_blank" rel="noopener">Pošalji Luki na WhatsApp</a><button type="button" class="bt" data-copy="1">Kopiraj poruku</button></div><p class="mut sm" style="margin-top:12px">Luka prijedlog dobiva i u svoju aplikaciju. Termin vrijedi kad ga potvrdi.</p>`);pick()}
 const dm=t=>{const d=new Date(t);return d.getUTCDate()+". "+(d.getUTCMonth()+1)+"."},past=(t,h)=>t<A.today||(t===A.today&&h<=R.h);
 function pick(){const f=document.activeElement&&document.activeElement.dataset,key=f&&(f.pd?`[data-pd="${f.pd}"]`:f.ph?`[data-ph="${f.ph}"]`:null);let h=`<div class="pc">${["pon","uto","sri","čet","pet"].map(x=>`<span>${x}</span>`).join("")}`;
   for(let i=0;i<21;i++){if(i%7>4)continue;const t=R.st+i*DAY,s=R.sel.get(t),no=R.off.has(t)||past(t,HRS[HRS.length-1]),d=new Date(t);
@@ -422,7 +422,7 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest(s);let b
   else if(b=q("[data-d]")){SEL=+b.dataset.d;const y=scrollY;render();scrollTo(0,y)}
   else if(b=q("[data-m]")){LS.set(CK+"_m",b.dataset.m);render()}
   else if(q("[data-ics]"))ics();else if(q("[data-no]"))noShow(true);else if(q("[data-ask]"))noShow(false);
-  else if(b=q("[data-pd]")){const t=+b.dataset.pd;if(!R.sel.has(t))R.sel.set(t,new Set());R.cur=t;haptic();pick()}
+  else if(b=q("[data-pd]")){const t=+b.dataset.pd;if(t===R.cur&&R.sel.has(t)){R.sel.delete(t);R.cur=null}else{if(!R.sel.has(t))R.sel.set(t,new Set());R.cur=t}haptic();pick()}
   else if(b=q("[data-ph]")){const s=R.sel.get(R.cur),x=+b.dataset.ph;s.has(x)?s.delete(x):s.add(x);haptic();pick()}
   else if(q("[data-prm]")){R.sel.delete(R.cur);R.cur=[...R.sel.keys()].pop()??null;pick()}
   else if(q("[data-pall]")){const s=R.sel.get(R.cur);for(const t of R.sel.keys())R.sel.set(t,new Set([...s].filter(x=>!past(t,x))));pick();toast("Sati su kopirani na sve označene dane.")}
